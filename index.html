@@ -9,76 +9,82 @@
 
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:'Cairo',sans-serif;
- background:#fff8f5;
- color:#765b59;
- text-align:center;
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:#fff8f5;
+  color:#765b59;
+  text-align:center;
 }
 header{
- padding:65px 20px 45px;
- background:linear-gradient(145deg,#f8dfe3,#fff0e8,#f5e8df);
- border-radius:0 0 45px 45px;
+  padding:65px 20px 45px;
+  background:linear-gradient(145deg,#f8dfe3,#fff0e8,#f5e8df);
+  border-radius:0 0 45px 45px;
 }
 .heart{font-size:35px}
 h1{font-size:32px;color:#a96e79;margin:12px 0}
 p{line-height:2}
 section{
- background:white;
- margin:22px auto;
- padding:25px 18px;
- width:90%;
- max-width:650px;
- border-radius:25px;
- box-shadow:0 5px 22px #e9d5d544;
+  background:white;
+  margin:22px auto;
+  padding:25px 18px;
+  width:90%;
+  max-width:650px;
+  border-radius:25px;
+  box-shadow:0 5px 22px #e9d5d544;
 }
 h2{color:#b77e87;font-size:22px}
 button{
- border:0;
- border-radius:18px;
- padding:12px 22px;
- background:#d99da8;
- color:white;
- font-family:inherit;
- font-size:15px;
- cursor:pointer;
- margin:7px;
+  border:0;
+  border-radius:18px;
+  padding:12px 22px;
+  background:#d99da8;
+  color:white;
+  font-family:inherit;
+  font-size:15px;
+  cursor:pointer;
+  margin:7px;
+  transition: background 0.2s;
 }
 button:hover{background:#bd7f8c}
 .envelopes{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
 }
 .envelope{
- background:#fff1ee;
- border-radius:18px;
- padding:18px 8px;
- cursor:pointer;
- border:1px solid #f2d8d7;
+  background:#fff1ee;
+  border-radius:18px;
+  padding:18px 8px;
+  cursor:pointer;
+  border:1px solid #f2d8d7;
+  transition: transform 0.2s;
+}
+.envelope:hover{transform: scale(1.02);}
+.envelope.locked{
+  opacity: 0.65;
+  cursor: not-allowed;
+  background: #f5eded;
 }
 .envelope span{font-size:32px;display:block}
-#message{
- display:none;
- background:#fff5f1;
- padding:20px;
- border-radius:18px;
- margin-top:15px;
- line-height:2;
+.message-box{
+  display:none;
+  background:#fff5f1;
+  padding:20px;
+  border-radius:18px;
+  margin-top:15px;
+  line-height:2;
+  border: 1px dashed #e6c1c5;
 }
-#question{font-size:18px;font-weight:bold}
-#answers{margin-top:15px}
-#feedback{min-height:30px}
-#timer{font-size:22px;color:#bd7f8c;font-weight:bold}
 footer{padding:30px;color:#b58e8e}
- #countdown {
+
+/* قسم العد التنازلي */
+#countdown {
   text-align: center;
   padding: 25px;
-  margin: 25px auto;
+  margin: 22px auto;
   background: #fff0f5;
   border-radius: 25px;
 }
-
 .timer {
   display: flex;
   justify-content: center;
@@ -86,38 +92,65 @@ footer{padding:30px;color:#b58e8e}
   flex-wrap: wrap;
   margin: 20px 0;
 }
-
 .time-box {
   background: white;
   color: #d85b91;
   padding: 15px;
   border-radius: 18px;
-  min-width: 65px;
+  min-width: 70px;
   box-shadow: 0 3px 10px #e8b5ca55;
 }
-
 .time-box span {
   display: block;
   font-size: 28px;
   font-weight: bold;
 }
-
 .time-box small {
   font-size: 13px;
 }
- #wordGame {
+
+/* قسم الأغاني */
+.songs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+.song-item {
+  background: #fff5f7;
+  border: 1px solid #f2d8d7;
+  border-radius: 18px;
+  padding: 15px;
+}
+.song-title {
+  font-weight: 700;
+  color: #a96e79;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+audio {
+  width: 100%;
+  height: 40px;
+  outline: none;
+}
+
+/* قسم لعبة أسرارنا الصغيرة */
+#wordGame {
   text-align: center;
   padding: 25px;
-  margin: 25px auto;
+  margin: 22px auto;
   background: #fff0f5;
   border-radius: 25px;
 }
-
 #wordGame input {
   max-width: 85%;
   font-size: 17px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #f2b6c6;
+  text-align: center;
+  font-family: inherit;
 }
-
 #wordGame button {
   background: #e88bb5;
   color: white;
@@ -132,183 +165,208 @@ footer{padding:30px;color:#b58e8e}
 <body>
 
 <header>
- <div class="heart">♡ ✨ ♡</div>
- <h1>A Little World For You</h1>
- <p>عالم صغير صنعته لك بكل حب</p>
- <p>يمكن تكون أيامك مزدحمة، بس حبيت يكون لك هنا مكان هادي ولطيف.</p>
- <button onclick="document.getElementById('letters').scrollIntoView({behavior:'smooth'})">
- ابدأ رحلتك ♡
- </button>
+  <div class="heart">♡ ✨ ♡</div>
+  <h1>A Little World For You</h1>
+  <p>عالم صغير صنعته لك بكل حب</p>
+  <p>يمكن تكون أيامك مزدحمة، بس حبيت يكون لك هنا مكان هادي ولطيف.</p>
+  <button onclick="document.getElementById('letters').scrollIntoView({behavior:'smooth'})">
+    ابدأ رحلتك ♡
+  </button>
 </header>
 
 <section>
- <div style="font-size:35px">🌷</div>
- <h2>إلى شخص يستحق كل الأشياء الحلوة</h2>
- <p>هذا المكان لك، خذ وقتك واستمتع بكل تفصيلة فيه. وتذكر أن قيمتك أكبر بكثير من أي اختبار أو درجة.</p>
+  <div style="font-size:35px">🌷</div>
+  <h2>إلى شخص يستحق كل الأشياء الحلوة</h2>
+  <p>هذا المكان لك، خذ وقتك واستمتع بكل تفصيلة فيه. وتذكر أن قيمتك أكبر بكثير من أي اختبار أو درجة.</p>
 </section>
 
+<!-- الأظرف العادية (تم حذف كلمة افتحني) -->
 <section id="letters">
- <h2>💌 أظرف صغيرة لك</h2>
- <p>اختر ظرفاً وافتح رسالتك.</p>
- <div class="envelopes">
-  <div class="envelope" onclick="openLetter(0)"><span>✉️</span>افتحني لما تتعب</div>
-  <div class="envelope" onclick="openLetter(1)"><span>💌</span>افتحني قبل الاختبار</div>
-  <div class="envelope" onclick="openLetter(2)"><span>🌸</span>افتحني لما تبتسم</div>
-  <div class="envelope" onclick="openLetter(3)"><span>⭐</span>افتحني لما تحتاج تشجيع</div>
-  <div class="envelope" onclick="openLetter(4)"><span>🎁</span>افتحني بعد آخر اختبار</div>
- </div>
- <div id="message"></div>
+  <h2>💌 أظرف صغيرة لك</h2>
+  <p>اختر ظرفاً وافتح رسالتك.</p>
+  <div class="envelopes">
+    <div class="envelope" onclick="openLetter(0)"><span>✉️</span>لما تتعب</div>
+    <div class="envelope" onclick="openLetter(1)"><span>💌</span>قبل الاختبار</div>
+    <div class="envelope" onclick="openLetter(2)"><span>🌸</span>لما تبتسم</div>
+    <div class="envelope" onclick="openLetter(3)"><span>⭐</span>لما تحتاج تشجيع</div>
+    <div class="envelope" onclick="openLetter(4)"><span>🎁</span>بعد آخر اختبار</div>
+  </div>
+  <div id="message" class="message-box"></div>
 </section>
 
-<section>
- <h2>🎧 رسالة بصوتي</h2>
- <div style="font-size:35px">🎀</div>
- <p>هنا مكان رسالة صوتية خاصة لك.</p>
- <p>بنضيف التسجيل الصوتي الحقيقي هنا لاحقاً ♡</p>
- <p style="font-size:12px">انتظر مفاجأتك الصوتية...</p>
+<!-- أظرف أيام الاختبارات (تفتح حسب التاريخ) -->
+<section id="dailySection">
+  <h2>💌 أظرف أيام اختباراتك</h2>
+  <p>كل يوم عندك رسالة صغيرة مني ♡</p>
+  <div class="envelopes" id="dailyEnvelopes"></div>
+  <div id="dailyMessageBox" class="message-box"></div>
 </section>
 
-<section>
- <h2>🎮 لعبة صغيرة لك</h2>
- <p>خلنا نشوف كم تعرف عن عالمنا!</p>
- <div id="question">وش أكثر شيء أتمنى لك في هالفترة؟</div>
- <div id="answers">
-  <button onclick="answer(0)">راحة البال</button>
-  <button onclick="answer(1)">المزيد من الاختبارات 😂</button>
-  <button onclick="answer(2)">السهر بدون نوم</button>
- </div>
- <div id="feedback"></div>
- <button id="next" style="display:none" onclick="nextQuestion()">السؤال التالي ←</button>
+<!-- العد التنازلي -->
+<section id="countdown">
+  <h2>⏳ العد التنازلي</h2>
+  <p>كل يوم يقربك من نهاية هالفترة، وأيام الراحة الحلوة بإذن الله.</p>
+  <div class="timer">
+    <div class="time-box">
+      <span id="days">00</span>
+      <small>يوم</small>
+    </div>
+    <div class="time-box">
+      <span id="hours">00</span>
+      <small>ساعة</small>
+    </div>
+    <div class="time-box">
+      <span id="minutes">00</span>
+      <small>دقيقة</small>
+    </div>
+    <div class="time-box">
+      <span id="seconds">00</span>
+      <small>ثانية</small>
+    </div>
+  </div>
 </section>
 
-<section>
- <h2>📅 رسالة اليوم</h2>
- <div style="font-size:32px">☀️</div>
- <p id="daily"></p>
+<!-- قسم الأغاني الجديد -->
+<section id="songs">
+  <h2>🎵 أغاني لك</h2>
+  <p>أغاني تذكرني فيك أو تهدي بالك ♡</p>
+  <div class="songs-list">
+    <div class="song-item">
+      <div class="song-title">🤍 الأغنية الأولى (اكتبي اسمها هنا)</div>
+      <audio controls>
+        <source src="song1.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>
+    </div>
+    <div class="song-item">
+      <div class="song-title">🌙 الأغنية الثانية (اكتبي اسمها هنا)</div>
+      <audio controls>
+        <source src="song2.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>
+    </div>
+  </div>
 </section>
 
+<!-- الرسالة الصوتية -->
 <section>
- <h2>⏳ العد التنازلي</h2>
- <p>كل يوم يقربك من نهاية هالفترة، وأيام الراحة الحلوة بإذن الله.</p>
- <div id="timer">بنضيف تاريخ آخر اختبار هنا ♡</div>
+  <h2>🎧 رسالة بصوتي</h2>
+  <div style="font-size:35px">🎀</div>
+  <p>هنا مكان رسالة صوتية خاصة لك.</p>
+  <p>بنضيف التسجيل الصوتي الحقيقي هنا لاحقاً ♡</p>
+  <p style="font-size:12px">انتظر مفاجأتك الصوتية...</p>
+</section>
+
+<!-- لعبة أسرارنا الصغيرة -->
+<section id="wordGame">
+  <h2>🎮 لعبة أسرارنا الصغيرة</h2>
+  <p>خمن الكلمة من الإيموجي وأول حرف منها 💗</p>
+  <div id="gameEmoji" style="font-size:65px;margin:20px">🫦</div>
+  <p id="gameHint">أول حرف: س</p>
+  <input id="wordAnswer" type="text" placeholder="اكتب تخمينك هنا...">
+  <br><br>
+  <button onclick="checkWord()">تأكيد الإجابة 💗</button>
+  <p id="gameFeedback"></p>
+  <p id="gameProgress">1 / 5</p>
+</section>
+
+<!-- رسالة اليوم -->
+<section>
+  <h2>📅 رسالة اليوم</h2>
+  <div style="font-size:32px">☀️</div>
+  <p id="daily"></p>
 </section>
 
 <footer>
- صنع بكل حب ♡<br>
- تذكر دائماً أنك تستحق أياماً جميلة.
+  صنع بكل حب ♡<br>
+  تذكر دائماً أنك تستحق أياماً جميلة.
 </footer>
 
 <script>
-const letters=[
-"إذا تعبت، خذ استراحة صغيرة. مو لازم تكون قوياً ومنجزاً طول الوقت. تستحق الراحة والاهتمام أيضاً. ♡",
-"قبل الاختبار، خذ نفساً واهدأ. سو اللي تقدر عليه، والباقي لا تشيل همه. أنا فخورة بمحاولاتك. 🌷",
-"أتمنى يكون عندك اليوم سبب صغير يضحكك، لأن ابتسامتك تستاهل كل شيء حلو. ♡",
-"أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة.
- لا تنسى هذا أبداً. ⭐",
-"مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉"
+// 1. الأظرف العادية
+const letters = [
+  "إذا تعبت، خذ استراحة صغيرة. مو لازم تكون قوياً ومنجزاً طول الوقت. تستحق الراحة والاهتمام أيضاً. ♡",
+  "قبل الاختبار، خذ نفساً واهدأ. سو اللي تقدر عليه، والباقي لا تشيل همه. أنا فخورة بمحاولاتك. 🌷",
+  "أتمنى يكون عندك اليوم سبب صغير يضحكك، لأن ابتسامتك تستاهل كل شيء حلو. ♡",
+  "أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة. لا تنسى هذا أبداً. ⭐",
+  "مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉"
 ];
 
+function openLetter(i) {
+  const box = document.getElementById('message');
+  box.style.display = 'block';
+  box.innerText = letters[i];
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// 2. أظرف أيام الاختبارات (حسب التاريخ)
 const dailyLetters = [
- {
-  date:"2026-12-28",
-  title:"الاثنين - أول اختبار",
-  message:"صباح الخير يا بطللل! أعرف إنك تعبت وذاكرت، وأبيك تدخل اختبارك وأنت هادي وواثق بنفسك. سو اللي عليك ولا تضغط على نفسك زيادة، ترى مو مطلوب منك تكون مثالياً. أنا فخورة فيك بكل حالاتك، حتى لو الاختبار قرر يستفزك اليوم 😂 أحبك، وبالتوفيق يا أشطر إنسان."
- },
- {
-  date:"2026-12-29",
-  title:"الثلاثاء - ثاني اختبار",
-  message:"هلا بالمجتهد حقي! يوم ثاني وعدّى، وأنت قاعد تقرب من النهاية. أدري إن الضغط مو سهل، بس لا تنسى إنك إنسان مو آلة مذاكرة 😂 خذ نفس، ارتاح شوي، وكمل بهدوء. أنا مؤمنة فيك وفخورة فيك أكثر مما تتخيل. باقي شوي وتفتك يا بطل!"
- },
- {
-  date:"2026-12-30",
-  title:"الأربعاء - آخر اختبار",
-  message:"وقققف! انتهت الاختبارات يا بطلللل!!! 😭🎉 أبيك تنسى ضغط الأيام اللي راحت وتستمتع براحتك، لأنك تستاهلها. بغض النظر عن النتائج، أنا فخورة فيك وبكل تعبك ومحاولاتك. الحين جاء وقت الدلال والراحة، ممنوع كلمة مذاكرة لمدة إشعار آخر 😂❤️"
- }
+  {
+    date: "2026-12-28",
+    title: "الاثنين - أول اختبار",
+    message: "صباح الخير يا بطللل! أعرف إنك تعبت وذاكرت، وأبيك تدخل اختبارك وأنت هادي وواثق بنفسك. سو اللي عليك ولا تضغط على نفسك زيادة، ترى مو مطلوب منك تكون مثالياً. أنا فخورة فيك بكل حالاتك، حتى لو الاختبار قرر يستفزك اليوم 😂 أحبك، وبالتوفيق يا أشطر إنسان."
+  },
+  {
+    date: "2026-12-29",
+    title: "الثلاثاء - ثاني اختبار",
+    message: "هلا بالمجتهد حقي! يوم ثاني وعدّى، وأنت قاعد تقرب من النهاية. أدري إن الضغط مو سهل، بس لا تنسى إنك إنسان مو آلة مذاكرة 😂 خذ نفس، ارتاح شوي، وكمل بهدوء. أنا مؤمنة فيك وفخورة فيك أكثر مما تتخيل. باقي شوي وتفتك يا بطل!"
+  },
+  {
+    date: "2026-12-30",
+    title: "الأربعاء - آخر اختبار",
+   message: "وقققف! انتهت الاختبارات يا بطلللل!!! 😭🎉 أبيك تنسى ضغط الأيام اللي راحت وتستمتع براحتك، لأنك تستاهلها. بغض النظر عن النتائج، أنا فخورة فيك وبكل تعبك ومحاولاتك. الحين جاء وقت الدلال والراحة، ممنوع كلمة مذاكرة لمدة إشعار آخر 😂❤️"
+  }
 ];
 
-function getToday(){
- const d = new Date();
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function getToday() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 
-function renderDailyEnvelopes(){
- const today = getToday();
- const area = document.getElementById("dailyEnvelopes");
+function renderDailyEnvelopes() {
+  const today = getToday();
+  const area = document.getElementById("dailyEnvelopes");
 
- area.innerHTML = dailyLetters.map((letter,i)=>{
-  const locked = today < letter.date;
-  return `
-   <div class="envelope ${locked ? "locked":""}"
-    ${locked ? "" : `onclick="openDaily(${i})"`}>
-    <span>${locked ? "🔒":"💌"}</span>
-    ${letter.title}
-    <small style="display:block;margin-top:7px">
-     ${locked ? "لسه مو وقته ♡":"اضغط لفتح رسالتك"}
-    </small>
-   </div>
-  `;
- }).join("");
+  area.innerHTML = dailyLetters.map((letter, i) => {
+    const locked = today < letter.date;
+    return `
+      <div class="envelope ${locked ? "locked" : ""}"
+        ${locked ? "" : `onclick="openDaily(${i})"`}>
+        <span>${locked ? "🔒" : "💌"}</span>
+        ${letter.title}
+        <small style="display:block;margin-top:7px">
+          ${locked ? "لسه مو وقته ♡" : "اضغط لفتح رسالتك"}
+        </small>
+      </div>
+    `;
+  }).join("");
 }
 
-function openDaily(i){
- const today = getToday();
- const letter = dailyLetters[i];
+function openDaily(i) {
+  const today = getToday();
+  const letter = dailyLetters[i];
+  if (today < letter.date) return;
 
- if(today < letter.date) return;
-
- const box = document.getElementById("message");
- box.style.display="block";
- box.innerText=letter.message;
- box.scrollIntoView({behavior:"smooth",block:"center"});
+  const box = document.getElementById("dailyMessageBox");
+  box.style.display = "block";
+  box.innerText = letter.message;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
-
 renderDailyEnvelopes();
- const box=document.getElementById('message');
- box.style.display='block';
- box.innerText=letters[i];
-}
 
-const questions=[
- {q:"وش أكثر شيء أتمنى لك في هالفترة؟",
- a:["راحة البال","المزيد من الاختبارات 😂","السهر بدون نوم"],correct:0},
- {q:"وش تستحق بعد تعبك؟",
- a:["راحة واحتفال","اختبارات إضافية","مذاكرة طول اليوم"],correct:0},
- {q:"وش أهم شيء تتذكره؟",
- a:["أنك مو درجاتك فقط","أنك لازم تكون مثالياً","أنك ما تستريح أبداً"],correct:0}
+// 3. رسالة اليوم
+const dailyMessages = [
+  "رسالة اليوم: لا تنسى أنك تستحق الراحة والفرح. ♡",
+  "رسالة اليوم: خطوة صغيرة اليوم تعتبر إنجازاً.",
+  "رسالة اليوم: أتمنى لك يوماً خفيفاً وجميلاً.",
+  "رسالة اليوم: لا تقارن رحلتك برحلة أحد.",
+  "رسالة اليوم: أنا فخورة باجتهادك ومحاولاتك."
 ];
-let current=0;
+const day = Math.floor(Date.now() / 86400000);
+document.getElementById('daily').innerText = dailyMessages[day % dailyMessages.length];
 
-function showQuestion(){
- document.getElementById('question').innerText=questions[current].q;
- document.getElementById('answers').innerHTML=questions[current].a.map((a,i)=>
- `<button onclick="answer(${i})">${a}</button>`).join('');
- document.getElementById('feedback').innerText='';
- document.getElementById('next').style.display='none';
-}
-function answer(i){
- const q=questions[current];
- document.getElementById('feedback').innerText=
- i===q.correct?"إجابة صحيحة! تستاهل كل الحب والدعم! 💗":"محاولة حلوة! جرب مرة ثانية ♡";
- if(i===q.correct){
- document.getElementById('next').style.display='inline-block';
- }
-}
-function nextQuestion(){
- current=(current+1)%questions.length;
- showQuestion();
-}
-
-const dailyMessages=[
-"رسالة اليوم: لا تنسى أنك تستحق الراحة والفرح. ♡",
-"رسالة اليوم: خطوة صغيرة اليوم تعتبر إنجازاً.",
-"رسالة اليوم: أتمنى لك يوماً خفيفاً وجميلاً.",
-"رسالة اليوم: لا تقارن رحلتك برحلة أحد.",
-"رسالة اليوم: أنا فخورة باجتهادك ومحاولاتك."
-];
-const day=Math.floor(Date.now()/86400000);
-document.getElementById('daily').innerText=
-dailyMessages[day%dailyMessages.length];
- function updateCountdown() {
+// 4. العد التنازلي
+function updateCountdown() {
   const target = new Date("2026-12-30T12:00:00+03:00").getTime();
   const now = Date.now();
   const difference = target - now;
@@ -319,112 +377,53 @@ dailyMessages[day%dailyMessages.length];
     return;
   }
 
-  document.getElementById("days").textContent =
-    Math.floor(difference / (1000 * 60 * 60 * 24));
-
-  document.getElementById("hours").textContent =
-    Math.floor((difference / (1000 * 60 * 60)) % 24);
-
-  document.getElementById("minutes").textContent =
-    Math.floor((difference / (1000 * 60)) % 60);
-
-  document.getElementById("seconds").textContent =
-    Math.floor((difference / 1000) % 60);
+  document.getElementById("days").textContent = Math.floor(difference / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").textContent = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  document.getElementById("minutes").textContent = Math.floor((difference / (1000 * 60)) % 60);
+  document.getElementById("seconds").textContent = Math.floor((difference / 1000) % 60);
 }
-
 updateCountdown();
 setInterval(updateCountdown, 1000);
- const secretWords = [
-{ emoji: "🫦", hint: "س", answer: "سدر" },
-{ emoji: "💋", hint: "ا", answer: "اشفشفك" },
-{ emoji: "🥺", hint: "و", answer: "وحشتني" },
-{ emoji: "😋", hint: "ل", answer: "لذيذ" },
-{ emoji: "🔪", hint: "غ", answer: "غرت" }
-];
 
+// 5. لعبة أسرارنا الصغيرة
+const secretWords = [
+  { emoji: "🫦", hint: "س", answer: "سدر" },
+  { emoji: "💋", hint: "ا", answer: "اشفشفك" },
+  { emoji: "🥺", hint: "و", answer: "وحشتني" },
+  { emoji: "😋", hint: "ل", answer: "لذيذ" },
+  { emoji: "🔪", hint: "غ", answer: "غرت" }
+];
 let currentWord = 0;
 
 function checkWord() {
-const input = document.getElementById("wordAnswer");
-const feedback = document.getElementById("gameFeedback");
-const answer = input.value.trim();
+  const input = document.getElementById("wordAnswer");
+  const feedback = document.getElementById("gameFeedback");
+  const answer = input.value.trim();
 
-if (answer === secretWords[currentWord].answer) {
-feedback.textContent = "صححح! شاطررر 💗";
+  if (answer === secretWords[currentWord].answer) {
+    feedback.textContent = "صححح! شاطررر 💗";
+    currentWord++;
 
-currentWord++;
+    if (currentWord === secretWords.length) {
+      document.getElementById("gameEmoji").textContent = "🎉";
+      document.getElementById("gameHint").textContent = "خلصت اللعبة!";
+      document.getElementById("gameProgress").textContent = "5 / 5";
+      feedback.textContent = "عرفت كل أسرارنا! أنت مميز عندي 💗";
+      input.style.display = "none";
+      return;
+    }
 
-if (currentWord === secretWords.length) {
-  document.getElementById("gameEmoji").textContent = "🎉";
-  document.getElementById("gameHint").textContent =
-    "خلصت اللعبة!";
-  document.getElementById("gameProgress").textContent = "5 / 5";
-  feedback.textContent =
-    "عرفت كل أسرارنا! أنت مميز عندي 💗";
-  input.style.display = "none";
-  return;
-}
-
-input.value = "";
-
-setTimeout(() => {
-  document.getElementById("gameEmoji").textContent =
-    secretWords[currentWord].emoji;
-
-  document.getElementById("gameHint").textContent =
-    "أول حرف: " + secretWords[currentWord].hint;
-
-  document.getElementById("gameProgress").textContent =
-    (currentWord + 1) + " / 5";
-
-  feedback.textContent = "";
-}, 900);
-} else {
-feedback.textContent = "مو هي! جرب مرة ثانية 😂";
-}
+    input.value = "";
+    setTimeout(() => {
+      document.getElementById("gameEmoji").textContent = secretWords[currentWord].emoji;
+      document.getElementById("gameHint").textContent = "أول حرف: " + secretWords[currentWord].hint;
+      document.getElementById("gameProgress").textContent = (currentWord + 1) + " / 5";
+      feedback.textContent = "";
+    }, 900);
+  } else {
+    feedback.textContent = "مو هي! جرب مرة ثانية 😂";
+  }
 }
 </script>
 </body>
 </html>
-<section id="letters">
- <h2>💌 أظرف أيام اختباراتك</h2>
- <p>كل يوم عندك رسالة صغيرة مني ♡</p>
- <div class="envelopes" id="dailyEnvelopes"></div>
- <div id="message"></div>
-</section>
-<section id="wordGame">
-  <h2>🎮 لعبة أسرارنا الصغيرة</h2>
-  <p>خمن الكلمة من الإيموجي وأول حرف منها 💗</p>
-
-  <div id="gameEmoji" style="font-size:65px;margin:20px">🫦</div>
-
-  <p id="gameHint">أول حرف: س</p>
-
-  <input
-    id="wordAnswer"
-    type="text"
-    placeholder="اكتب تخمينك هنا..."
-    style="padding:12px;border-radius:12px;border:1px solid pink;text-align:center"
-  >
-
-  <br><br>
-
-  <button onclick="checkWord()">تأكيد الإجابة 💗</button>
-
-  <p id="gameFeedback"></p>
-  <p id="gameProgress">1 / 5</p>
-</section>
-<div class="time-box">
-  <span id="hours">00</span>
-  <small>ساعة</small>
-</div>
-
-<div class="time-box">
-  <span id="minutes">00</span>
-  <small>دقيقة</small>
-</div>
-
-<div class="time-box">
-  <span id="seconds">00</span>
-  <small>ثانية</small>
-</div>
