@@ -1,99 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World For You ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Cairo',sans-serif;
+ background:#fff8f5;
+ color:#765b59;
+ text-align:center;
+}
+header{
+ padding:65px 20px 45px;
+ background:linear-gradient(145deg,#f8dfe3,#fff0e8,#f5e8df);
+ border-radius:0 0 45px 45px;
+}
+.heart{font-size:35px}
+h1{font-size:32px;color:#a96e79;margin:12px 0}
+p{line-height:2}
+section{
+ background:white;
+ margin:22px auto;
+ padding:25px 18px;
+ width:90%;
+ max-width:650px;
+ border-radius:25px;
+ box-shadow:0 5px 22px #e9d5d544;
+}
+h2{color:#b77e87;font-size:22px}
+button{
+ border:0;
+ border-radius:18px;
+ padding:12px 22px;
+ background:#d99da8;
+ color:white;
+ font-family:inherit;
+ font-size:15px;
+ cursor:pointer;
+ margin:7px;
+}
+button:hover{background:#bd7f8c}
+.envelopes{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.envelope{
+ background:#fff1ee;
+ border-radius:18px;
+ padding:18px 8px;
+ cursor:pointer;
+ border:1px solid #f2d8d7;
+}
+.envelope span{font-size:32px;display:block}
+#message{
+ display:none;
+ background:#fff5f1;
+ padding:20px;
+ border-radius:18px;
+ margin-top:15px;
+ line-height:2;
+}
+#question{font-size:18px;font-weight:bold}
+#answers{margin-top:15px}
+#feedback{min-height:30px}
+#timer{font-size:22px;color:#bd7f8c;font-weight:bold}
+footer{padding:30px;color:#b58e8e}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="heart">♡ ✨ ♡</div>
+ <h1>A Little World For You</h1>
+ <p>عالم صغير صنعته لك بكل حب</p>
+ <p>يمكن تكون أيامك مزدحمة، بس حبيت يكون لك هنا مكان هادي ولطيف.</p>
+ <button onclick="document.getElementById('letters').scrollIntoView({behavior:'smooth'})">
+ ابدأ رحلتك ♡
+ </button>
+</header>
+
+<section>
+ <div style="font-size:35px">🌷</div>
+ <h2>إلى شخص يستحق كل الأشياء الحلوة</h2>
+ <p>هذا المكان لك، خذ وقتك واستمتع بكل تفصيلة فيه. وتذكر أن قيمتك أكبر بكثير من أي اختبار أو درجة.</p>
+</section>
+
+<section id="letters">
+ <h2>💌 أظرف صغيرة لك</h2>
+ <p>اختر ظرفاً وافتح رسالتك.</p>
+ <div class="envelopes">
+  <div class="envelope" onclick="openLetter(0)"><span>✉️</span>افتحني لما تتعب</div>
+  <div class="envelope" onclick="openLetter(1)"><span>💌</span>افتحني قبل الاختبار</div>
+  <div class="envelope" onclick="openLetter(2)"><span>🌸</span>افتحني لما تبتسم</div>
+  <div class="envelope" onclick="openLetter(3)"><span>⭐</span>افتحني لما تحتاج تشجيع</div>
+  <div class="envelope" onclick="openLetter(4)"><span>🎁</span>افتحني بعد آخر اختبار</div>
+ </div>
+ <div id="message"></div>
+</section>
+
+<section>
+ <h2>🎧 رسالة بصوتي</h2>
+ <div style="font-size:35px">🎀</div>
+ <p>هنا مكان رسالة صوتية خاصة لك.</p>
+ <p>بنضيف التسجيل الصوتي الحقيقي هنا لاحقاً ♡</p>
+ <p style="font-size:12px">انتظر مفاجأتك الصوتية...</p>
+</section>
+
+<section>
+ <h2>🎮 لعبة صغيرة لك</h2>
+ <p>خلنا نشوف كم تعرف عن عالمنا!</p>
+ <div id="question">وش أكثر شيء أتمنى لك في هالفترة؟</div>
+ <div id="answers">
+  <button onclick="answer(0)">راحة البال</button>
+  <button onclick="answer(1)">المزيد من الاختبارات 😂</button>
+  <button onclick="answer(2)">السهر بدون نوم</button>
+ </div>
+ <div id="feedback"></div>
+ <button id="next" style="display:none" onclick="nextQuestion()">السؤال التالي ←</button>
+</section>
+
+<section>
+ <h2>📅 رسالة اليوم</h2>
+ <div style="font-size:32px">☀️</div>
+ <p id="daily"></p>
+</section>
+
+<section>
+ <h2>⏳ العد التنازلي</h2>
+ <p>كل يوم يقربك من نهاية هالفترة، وأيام الراحة الحلوة بإذن الله.</p>
+ <div id="timer">بنضيف تاريخ آخر اختبار هنا ♡</div>
+</section>
+
+<footer>
+ صنع بكل حب ♡<br>
+ تذكر دائماً أنك تستحق أياماً جميلة.
+</footer>
+
+<script>
+const letters=[
+"إذا تعبت، خذ استراحة صغيرة. مو لازم تكون قوياً ومنجزاً طول الوقت. تستحق الراحة والاهتمام أيضاً. ♡",
+"قبل الاختبار، خذ نفساً واهدأ. سو اللي تقدر عليه، والباقي لا تشيل همه. أنا فخورة بمحاولاتك. 🌷",
 "أتمنى يكون عندك اليوم سبب صغير يضحكك، لأن ابتسامتك تستاهل كل شيء حلو. ♡",
-
-"أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة. لا تنسى هذا أبداً. ⭐",
-
+"أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة.
+ لا تنسى هذا أبداً. ⭐",
 "مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉"
-
 ];
 
 function openLetter(i){
-
  const box=document.getElementById('message');
-
  box.style.display='block';
-
  box.innerText=letters[i];
-
 }
 
 const questions=[
-
  {q:"وش أكثر شيء أتمنى لك في هالفترة؟",
-
  a:["راحة البال","المزيد من الاختبارات 😂","السهر بدون نوم"],correct:0},
-
  {q:"وش تستحق بعد تعبك؟",
-
  a:["راحة واحتفال","اختبارات إضافية","مذاكرة طول اليوم"],correct:0},
-
  {q:"وش أهم شيء تتذكره؟",
-
  a:["أنك مو درجاتك فقط","أنك لازم تكون مثالياً","أنك ما تستريح أبداً"],correct:0}
-
 ];
-
 let current=0;
 
 function showQuestion(){
-
  document.getElementById('question').innerText=questions[current].q;
-
  document.getElementById('answers').innerHTML=questions[current].a.map((a,i)=>
-
  `<button onclick="answer(${i})">${a}</button>`).join('');
-
  document.getElementById('feedback').innerText='';
-
  document.getElementById('next').style.display='none';
-
 }
-
 function answer(i){
-
  const q=questions[current];
-
  document.getElementById('feedback').innerText=
-
  i===q.correct?"إجابة صحيحة! تستاهل كل الحب والدعم! 💗":"محاولة حلوة! جرب مرة ثانية ♡";
-
  if(i===q.correct){
-
  document.getElementById('next').style.display='inline-block';
-
  }
-
 }
-
 function nextQuestion(){
-
  current=(current+1)%questions.length;
-
  showQuestion();
-
 }
 
 const dailyMessages=[
-
 "رسالة اليوم: لا تنسى أنك تستحق الراحة والفرح. ♡",
-
 "رسالة اليوم: خطوة صغيرة اليوم تعتبر إنجازاً.",
-
 "رسالة اليوم: أتمنى لك يوماً خفيفاً وجميلاً.",
-
 "رسالة اليوم: لا تقارن رحلتك برحلة أحد.",
-
 "رسالة اليوم: أنا فخورة باجتهادك ومحاولاتك."
-
 ];
-
 const day=Math.floor(Date.now()/86400000);
-
 document.getElementById('daily').innerText=
-
 dailyMessages[day%dailyMessages.length];
-
 </script>
-
 </body>
-
 </html>
