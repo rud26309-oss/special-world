@@ -105,6 +105,28 @@ footer{padding:30px;color:#b58e8e}
 .time-box small {
   font-size: 13px;
 }
+ #wordGame {
+  text-align: center;
+  padding: 25px;
+  margin: 25px auto;
+  background: #fff0f5;
+  border-radius: 25px;
+}
+
+#wordGame input {
+  max-width: 85%;
+  font-size: 17px;
+}
+
+#wordGame button {
+  background: #e88bb5;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 15px;
+  font-size: 16px;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -312,6 +334,55 @@ dailyMessages[day%dailyMessages.length];
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+ const secretWords = [
+{ emoji: "🫦", hint: "س", answer: "سدر" },
+{ emoji: "💋", hint: "ا", answer: "اشفشفك" },
+{ emoji: "🥺", hint: "و", answer: "وحشتني" },
+{ emoji: "😋", hint: "ل", answer: "لذيذ" },
+{ emoji: "🔪", hint: "غ", answer: "غرت" }
+];
+
+let currentWord = 0;
+
+function checkWord() {
+const input = document.getElementById("wordAnswer");
+const feedback = document.getElementById("gameFeedback");
+const answer = input.value.trim();
+
+if (answer === secretWords[currentWord].answer) {
+feedback.textContent = "صححح! شاطررر 💗";
+
+currentWord++;
+
+if (currentWord === secretWords.length) {
+  document.getElementById("gameEmoji").textContent = "🎉";
+  document.getElementById("gameHint").textContent =
+    "خلصت اللعبة!";
+  document.getElementById("gameProgress").textContent = "5 / 5";
+  feedback.textContent =
+    "عرفت كل أسرارنا! أنت مميز عندي 💗";
+  input.style.display = "none";
+  return;
+}
+
+input.value = "";
+
+setTimeout(() => {
+  document.getElementById("gameEmoji").textContent =
+    secretWords[currentWord].emoji;
+
+  document.getElementById("gameHint").textContent =
+    "أول حرف: " + secretWords[currentWord].hint;
+
+  document.getElementById("gameProgress").textContent =
+    (currentWord + 1) + " / 5";
+
+  feedback.textContent = "";
+}, 900);
+} else {
+feedback.textContent = "مو هي! جرب مرة ثانية 😂";
+}
+}
 </script>
 </body>
 </html>
@@ -320,6 +391,28 @@ setInterval(updateCountdown, 1000);
  <p>كل يوم عندك رسالة صغيرة مني ♡</p>
  <div class="envelopes" id="dailyEnvelopes"></div>
  <div id="message"></div>
+</section>
+<section id="wordGame">
+  <h2>🎮 لعبة أسرارنا الصغيرة</h2>
+  <p>خمن الكلمة من الإيموجي وأول حرف منها 💗</p>
+
+  <div id="gameEmoji" style="font-size:65px;margin:20px">🫦</div>
+
+  <p id="gameHint">أول حرف: س</p>
+
+  <input
+    id="wordAnswer"
+    type="text"
+    placeholder="اكتب تخمينك هنا..."
+    style="padding:12px;border-radius:12px;border:1px solid pink;text-align:center"
+  >
+
+  <br><br>
+
+  <button onclick="checkWord()">تأكيد الإجابة 💗</button>
+
+  <p id="gameFeedback"></p>
+  <p id="gameProgress">1 / 5</p>
 </section>
 <div class="time-box">
   <span id="hours">00</span>
