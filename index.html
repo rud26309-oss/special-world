@@ -1,1 +1,99 @@
+"أتمنى يكون عندك اليوم سبب صغير يضحكك، لأن ابتسامتك تستاهل كل شيء حلو. ♡",
 
+"أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة. لا تنسى هذا أبداً. ⭐",
+
+"مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉"
+
+];
+
+function openLetter(i){
+
+ const box=document.getElementById('message');
+
+ box.style.display='block';
+
+ box.innerText=letters[i];
+
+}
+
+const questions=[
+
+ {q:"وش أكثر شيء أتمنى لك في هالفترة؟",
+
+ a:["راحة البال","المزيد من الاختبارات 😂","السهر بدون نوم"],correct:0},
+
+ {q:"وش تستحق بعد تعبك؟",
+
+ a:["راحة واحتفال","اختبارات إضافية","مذاكرة طول اليوم"],correct:0},
+
+ {q:"وش أهم شيء تتذكره؟",
+
+ a:["أنك مو درجاتك فقط","أنك لازم تكون مثالياً","أنك ما تستريح أبداً"],correct:0}
+
+];
+
+let current=0;
+
+function showQuestion(){
+
+ document.getElementById('question').innerText=questions[current].q;
+
+ document.getElementById('answers').innerHTML=questions[current].a.map((a,i)=>
+
+ `<button onclick="answer(${i})">${a}</button>`).join('');
+
+ document.getElementById('feedback').innerText='';
+
+ document.getElementById('next').style.display='none';
+
+}
+
+function answer(i){
+
+ const q=questions[current];
+
+ document.getElementById('feedback').innerText=
+
+ i===q.correct?"إجابة صحيحة! تستاهل كل الحب والدعم! 💗":"محاولة حلوة! جرب مرة ثانية ♡";
+
+ if(i===q.correct){
+
+ document.getElementById('next').style.display='inline-block';
+
+ }
+
+}
+
+function nextQuestion(){
+
+ current=(current+1)%questions.length;
+
+ showQuestion();
+
+}
+
+const dailyMessages=[
+
+"رسالة اليوم: لا تنسى أنك تستحق الراحة والفرح. ♡",
+
+"رسالة اليوم: خطوة صغيرة اليوم تعتبر إنجازاً.",
+
+"رسالة اليوم: أتمنى لك يوماً خفيفاً وجميلاً.",
+
+"رسالة اليوم: لا تقارن رحلتك برحلة أحد.",
+
+"رسالة اليوم: أنا فخورة باجتهادك ومحاولاتك."
+
+];
+
+const day=Math.floor(Date.now()/86400000);
+
+document.getElementById('daily').innerText=
+
+dailyMessages[day%dailyMessages.length];
+
+</script>
+
+</body>
+
+</html>
