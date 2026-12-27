@@ -152,7 +152,61 @@ const letters=[
 "مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉"
 ];
 
-function openLetter(i){
+const dailyLetters = [
+ {
+  date:"2026-12-28",
+  title:"الاثنين - أول اختبار",
+  message:"صباح الخير يا بطللل! أعرف إنك تعبت وذاكرت، وأبيك تدخل اختبارك وأنت هادي وواثق بنفسك. سو اللي عليك ولا تضغط على نفسك زيادة، ترى مو مطلوب منك تكون مثالياً. أنا فخورة فيك بكل حالاتك، حتى لو الاختبار قرر يستفزك اليوم 😂 أحبك، وبالتوفيق يا أشطر إنسان."
+ },
+ {
+  date:"2026-12-29",
+  title:"الثلاثاء - ثاني اختبار",
+  message:"هلا بالمجتهد حقي! يوم ثاني وعدّى، وأنت قاعد تقرب من النهاية. أدري إن الضغط مو سهل، بس لا تنسى إنك إنسان مو آلة مذاكرة 😂 خذ نفس، ارتاح شوي، وكمل بهدوء. أنا مؤمنة فيك وفخورة فيك أكثر مما تتخيل. باقي شوي وتفتك يا بطل!"
+ },
+ {
+  date:"2026-12-30",
+  title:"الأربعاء - آخر اختبار",
+  message:"وقققف! انتهت الاختبارات يا بطلللل!!! 😭🎉 أبيك تنسى ضغط الأيام اللي راحت وتستمتع براحتك، لأنك تستاهلها. بغض النظر عن النتائج، أنا فخورة فيك وبكل تعبك ومحاولاتك. الحين جاء وقت الدلال والراحة، ممنوع كلمة مذاكرة لمدة إشعار آخر 😂❤️"
+ }
+];
+
+function getToday(){
+ const d = new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function renderDailyEnvelopes(){
+ const today = getToday();
+ const area = document.getElementById("dailyEnvelopes");
+
+ area.innerHTML = dailyLetters.map((letter,i)=>{
+  const locked = today < letter.date;
+  return `
+   <div class="envelope ${locked ? "locked":""}"
+    ${locked ? "" : `onclick="openDaily(${i})"`}>
+    <span>${locked ? "🔒":"💌"}</span>
+    ${letter.title}
+    <small style="display:block;margin-top:7px">
+     ${locked ? "لسه مو وقته ♡":"اضغط لفتح رسالتك"}
+    </small>
+   </div>
+  `;
+ }).join("");
+}
+
+function openDaily(i){
+ const today = getToday();
+ const letter = dailyLetters[i];
+
+ if(today < letter.date) return;
+
+ const box = document.getElementById("message");
+ box.style.display="block";
+ box.innerText=letter.message;
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+renderDailyEnvelopes();
  const box=document.getElementById('message');
  box.style.display='block';
  box.innerText=letters[i];
@@ -201,3 +255,9 @@ dailyMessages[day%dailyMessages.length];
 </script>
 </body>
 </html>
+<section id="letters">
+ <h2>💌 أظرف أيام اختباراتك</h2>
+ <p>كل يوم عندك رسالة صغيرة مني ♡</p>
+ <div class="envelopes" id="dailyEnvelopes"></div>
+ <div id="message"></div>
+</section>
