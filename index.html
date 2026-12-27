@@ -71,6 +71,40 @@ button:hover{background:#bd7f8c}
 #feedback{min-height:30px}
 #timer{font-size:22px;color:#bd7f8c;font-weight:bold}
 footer{padding:30px;color:#b58e8e}
+ #countdown {
+  text-align: center;
+  padding: 25px;
+  margin: 25px auto;
+  background: #fff0f5;
+  border-radius: 25px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.time-box {
+  background: white;
+  color: #d85b91;
+  padding: 15px;
+  border-radius: 18px;
+  min-width: 65px;
+  box-shadow: 0 3px 10px #e8b5ca55;
+}
+
+.time-box span {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.time-box small {
+  font-size: 13px;
+}
 </style>
 </head>
 <body>
@@ -252,6 +286,32 @@ const dailyMessages=[
 const day=Math.floor(Date.now()/86400000);
 document.getElementById('daily').innerText=
 dailyMessages[day%dailyMessages.length];
+ function updateCountdown() {
+  const target = new Date("2026-12-30T12:00:00+03:00").getTime();
+  const now = Date.now();
+  const difference = target - now;
+
+  if (difference <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2>🎉 خلصت الاختبارات! تستاهل الراحة يا بطل ❤️</h2>";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(difference / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hours").textContent =
+    Math.floor((difference / (1000 * 60 * 60)) % 24);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((difference / (1000 * 60)) % 60);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((difference / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
