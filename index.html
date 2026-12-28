@@ -10,11 +10,55 @@
 *{box-sizing:border-box}
 body{
   margin:0;
+  padding-bottom: 140px;
   font-family:'Cairo',sans-serif;
   background:#fff8f5;
   color:#765b59;
   text-align:center;
+  overflow-x: hidden;
+  position: relative;
 }
+
+.bg-hearts {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bg-heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 18px;
+  opacity: 0.25;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.25; }
+  85% { opacity: 0.25; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+header, section, footer {
+  position: relative;
+  z-index: 1;
+}
+section {
+  background:white;
+  margin:22px auto;
+  padding:25px 18px;
+  width:90%;
+  max-width:650px;
+  border-radius:25px;
+  box-shadow:0 5px 22px #e9d5d544;
+  animation: fadeIn 0.8s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 header{
   padding:65px 20px 45px;
   background:linear-gradient(145deg,#f8dfe3,#fff0e8,#f5e8df);
@@ -23,15 +67,6 @@ header{
 .heart{font-size:35px}
 h1{font-size:32px;color:#a96e79;margin:12px 0}
 p{line-height:2}
-section{
-  background:white;
-  margin:22px auto;
-  padding:25px 18px;
-  width:90%;
-  max-width:650px;
-  border-radius:25px;
-  box-shadow:0 5px 22px #e9d5d544;
-}
 h2{color:#b77e87;font-size:22px}
 button{
   border:0;
@@ -43,9 +78,11 @@ button{
   font-size:15px;
   cursor:pointer;
   margin:7px;
-  transition: background 0.2s;
+  transition: transform 0.2s, background 0.2s;
 }
-button:hover{background:#bd7f8c}
+button:hover{background:#bd7f8c; transform: scale(1.03);}
+button:active{transform: scale(0.97);}
+
 .envelopes{
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -77,7 +114,63 @@ button:hover{background:#bd7f8c}
 }
 footer{padding:30px;color:#b58e8e}
 
-/* قسم العد التنازلي */
+.love-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+.hug-btn {
+  background: linear-gradient(135deg, #e88bb5, #d99da8);
+  font-weight: 700;
+}
+.note-btn {
+  background: linear-gradient(135deg, #c792a6, #b77e87);
+  font-weight: 700;
+}
+#hugResult {
+  margin-top: 15px;
+  font-weight: 600;
+  color: #a96e79;
+  min-height: 28px;
+}
+
+#loveToast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: white;
+  color: #a96e79;
+  padding: 14px 24px;
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(217, 157, 168, 0.35);
+  border: 1px solid #f2d8d7;
+  font-weight: 700;
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+  opacity: 0;
+  pointer-events: none;
+  max-width: 90%;
+}
+#loveToast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.pop-heart {
+  position: fixed;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 9998;
+  animation: burst 1.2s ease-out forwards;
+}
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
+}
+
 #countdown {
   text-align: center;
   padding: 25px;
@@ -109,32 +202,6 @@ footer{padding:30px;color:#b58e8e}
   font-size: 13px;
 }
 
-/* قسم الأغاني */
-.songs-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 15px;
-}
-.song-item {
-  background: #fff5f7;
-  border: 1px solid #f2d8d7;
-  border-radius: 18px;
-  padding: 15px;
-}
-.song-title {
-  font-weight: 700;
-  color: #a96e79;
-  margin-bottom: 10px;
-  font-size: 16px;
-}
-audio {
-  width: 100%;
-  height: 40px;
-  outline: none;
-}
-
-/* قسم لعبة أسرارنا الصغيرة */
 #wordGame {
   text-align: center;
   padding: 25px;
@@ -160,18 +227,110 @@ audio {
   font-size: 16px;
   cursor: pointer;
 }
+
+#yt-hidden-player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}
+.music-bar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid #f2d8d7;
+  border-radius: 22px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 25px rgba(183, 126, 135, 0.25);
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.music-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.song-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a96e79;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  flex: 1;
+}
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.m-btn {
+  background: #fff1ee;
+  color: #a96e79;
+  border: 1px solid #f2d8d7;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-btn:hover {
+  background: #d99da8;
+  color: white;
+}
+.music-sliders {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.seek-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 90px;
+}
+.music-bar input[type="range"] {
+  accent-color: #d99da8;
+  cursor: pointer;
+  width: 100%;
+  height: 5px;
+}
 </style>
 </head>
 <body>
+
+<div id="yt-hidden-player"></div>
+<div class="bg-hearts" id="bgHearts"></div>
+<div id="loveToast">💌 أحبك</div>
 
 <header>
   <div class="heart">♡ ✨ ♡</div>
   <h1>A Little World For You</h1>
   <p>عالم صغير صنعته لك بكل حب</p>
   <p>يمكن تكون أيامك مزدحمة، بس حبيت يكون لك هنا مكان هادي ولطيف.</p>
-  <button onclick="document.getElementById('letters').scrollIntoView({behavior:'smooth'})">
-    ابدأ رحلتك ♡
-  </button>
+  <button onclick="startJourney()">ابدأ رحلتك ♡</button>
 </header>
 
 <section>
@@ -180,10 +339,19 @@ audio {
   <p>هذا المكان لك، خذ وقتك واستمتع بكل تفصيلة فيه. وتذكر أن قيمتك أكبر بكثير من أي اختبار أو درجة.</p>
 </section>
 
-<!-- الأظرف العادية (تم حذف كلمة افتحني) -->
+<section style="background: #fff5f7;">
+  <h2>🤗 مساحة دلع سريعة</h2>
+  <p>كل ما حسيت بضغط أو اشتقت لي، اضغط هنا!</p>
+  <div class="love-actions">
+    <button class="hug-btn" onclick="sendHug(event)">أرسل لي عناق افتراضي 🤗</button>
+    <button class="note-btn" onclick="showLoveToast()">إشعار حب عشوائي 💌</button>
+  </div>
+  <div id="hugResult"></div>
+</section>
+
 <section id="letters">
   <h2>💌 أظرف صغيرة لك</h2>
-  <p>اختر ظرفاً وافتح رسالتك.</p>
+  <p>اضغط على أي ظرف، وفي كل مرة بتطلع لك رسالة جديدة ♡</p>
   <div class="envelopes">
     <div class="envelope" onclick="openLetter(0)"><span>✉️</span>لما تتعب</div>
     <div class="envelope" onclick="openLetter(1)"><span>💌</span>قبل الاختبار</div>
@@ -194,7 +362,6 @@ audio {
   <div id="message" class="message-box"></div>
 </section>
 
-<!-- أظرف أيام الاختبارات (تفتح حسب التاريخ) -->
 <section id="dailySection">
   <h2>💌 أظرف أيام اختباراتك</h2>
   <p>كل يوم عندك رسالة صغيرة مني ♡</p>
@@ -202,62 +369,17 @@ audio {
   <div id="dailyMessageBox" class="message-box"></div>
 </section>
 
-<!-- العد التنازلي -->
 <section id="countdown">
   <h2>⏳ العد التنازلي</h2>
   <p>كل يوم يقربك من نهاية هالفترة، وأيام الراحة الحلوة بإذن الله.</p>
   <div class="timer">
-    <div class="time-box">
-      <span id="days">00</span>
-      <small>يوم</small>
-    </div>
-    <div class="time-box">
-      <span id="hours">00</span>
-      <small>ساعة</small>
-    </div>
-    <div class="time-box">
-      <span id="minutes">00</span>
-      <small>دقيقة</small>
-    </div>
-    <div class="time-box">
-      <span id="seconds">00</span>
-      <small>ثانية</small>
-    </div>
+    <div class="time-box"><span id="days">00</span><small>يوم</small></div>
+    <div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
+    <div class="time-box"><span id="minutes">00</span><small>دقيقة</small></div>
+    <div class="time-box"><span id="seconds">00</span><small>ثانية</small></div>
   </div>
 </section>
 
-<!-- قسم الأغاني الجديد -->
-<section id="songs">
-  <h2>🎵 أغاني لك</h2>
-  <p>أغاني تذكرني فيك أو تهدي بالك ♡</p>
-  <div class="songs-list">
-    <div class="song-item">
-      <div class="song-title">🤍 الأغنية الأولى (اكتبي اسمها هنا)</div>
-      <audio controls>
-        <source src="song1.mp3" type="audio/mpeg">
-        متصفحك لا يدعم تشغيل الصوت.
-      </audio>
-    </div>
-    <div class="song-item">
-      <div class="song-title">🌙 الأغنية الثانية (اكتبي اسمها هنا)</div>
-      <audio controls>
-        <source src="song2.mp3" type="audio/mpeg">
-        متصفحك لا يدعم تشغيل الصوت.
-      </audio>
-    </div>
-  </div>
-</section>
-
-<!-- الرسالة الصوتية -->
-<section>
-  <h2>🎧 رسالة بصوتي</h2>
-  <div style="font-size:35px">🎀</div>
-  <p>هنا مكان رسالة صوتية خاصة لك.</p>
-  <p>بنضيف التسجيل الصوتي الحقيقي هنا لاحقاً ♡</p>
-  <p style="font-size:12px">انتظر مفاجأتك الصوتية...</p>
-</section>
-
-<!-- لعبة أسرارنا الصغيرة -->
 <section id="wordGame">
   <h2>🎮 لعبة أسرارنا الصغيرة</h2>
   <p>خمن الكلمة من الإيموجي وأول حرف منها 💗</p>
@@ -270,7 +392,6 @@ audio {
   <p id="gameProgress">1 / 5</p>
 </section>
 
-<!-- رسالة اليوم -->
 <section>
   <h2>📅 رسالة اليوم</h2>
   <div style="font-size:32px">☀️</div>
@@ -282,148 +403,79 @@ audio {
   تذكر دائماً أنك تستحق أياماً جميلة.
 </footer>
 
+<div class="music-bar">
+  <div class="music-top">
+    <div class="song-name" id="currentSongTitle">🎵 اضغط تشغيل للاستماع لأغنية عشوائية</div>
+    <div class="music-controls">
+      <button class="m-btn" onclick="restartSong()" title="إعادة الأغنية">↺</button>
+      <button class="m-btn" id="playPauseBtn" onclick="togglePlay()" title="تشغيل / إيقاف">▶</button>
+      <button class="m-btn" onclick="nextRandomSong()" title="الأغنية التالية">⏭</button>
+    </div>
+  </div>
+  <div class="music-sliders">
+    <div class="seek-wrap">
+      <span id="curTime">0:00</span>
+      <input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekTo(this.value)">
+      <span id="durTime">0:00</span>
+    </div>
+    <div class="vol-wrap">
+      <span>🔊</span>
+      <input type="range" id="volBar" min="0" max="100" value="50" oninput="setVolume(this.value)">
+    </div>
+  </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// 1. الأظرف العادية
-const letters = [
-  "إذا تعبت، خذ استراحة صغيرة. مو لازم تكون قوياً ومنجزاً طول الوقت. تستحق الراحة والاهتمام أيضاً. ♡",
-  "قبل الاختبار، خذ نفساً واهدأ. سو اللي تقدر عليه، والباقي لا تشيل همه. أنا فخورة بمحاولاتك. 🌷",
-  "أتمنى يكون عندك اليوم سبب صغير يضحكك، لأن ابتسامتك تستاهل كل شيء حلو. ♡",
-  "أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة. لا تنسى هذا أبداً. ⭐",
-  "مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉"
+const playlist = [
+  "dqJDlRM5Jf4",
+  "8F7Q-4PZCjA",
+  "f1r0XZLNlGQ",
+  "2K9wxzFLye0",
+  "nyuo9-OjNNg",
+  "PXGycbkbtW0"
 ];
 
-function openLetter(i) {
-  const box = document.getElementById('message');
-  box.style.display = 'block';
-  box.innerText = letters[i];
-  box.scrollIntoView({ behavior: "smooth", block: "center" });
+let player;
+let playerReady = false;
+let currentSongIndex = Math.floor(Math.random() * playlist.length);
+let isPlaying = false;
+let seekTimer;
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('yt-hidden-player', {
+    height: '1',
+    width: '1',
+    videoId: playlist[currentSongIndex],
+    playerVars: { autoplay: 0, controls: 0, disablekb: 1, rel: 0 },
+    events: { onReady: onPlayerReady, onStateChange: onPlayerStateChange }
+  });
 }
 
-// 2. أظرف أيام الاختبارات (حسب التاريخ)
-const dailyLetters = [
-  {
-    date: "2026-12-28",
-    title: "الاثنين - أول اختبار",
-    message: "صباح الخير يا بطللل! أعرف إنك تعبت وذاكرت، وأبيك تدخل اختبارك وأنت هادي وواثق بنفسك. سو اللي عليك ولا تضغط على نفسك زيادة، ترى مو مطلوب منك تكون مثالياً. أنا فخورة فيك بكل حالاتك، حتى لو الاختبار قرر يستفزك اليوم 😂 أحبك، وبالتوفيق يا أشطر إنسان."
-  },
-  {
-    date: "2026-12-29",
-    title: "الثلاثاء - ثاني اختبار",
-    message: "هلا بالمجتهد حقي! يوم ثاني وعدّى، وأنت قاعد تقرب من النهاية. أدري إن الضغط مو سهل، بس لا تنسى إنك إنسان مو آلة مذاكرة 😂 خذ نفس، ارتاح شوي، وكمل بهدوء. أنا مؤمنة فيك وفخورة فيك أكثر مما تتخيل. باقي شوي وتفتك يا بطل!"
-  },
-  {
-    date: "2026-12-30",
-    title: "الأربعاء - آخر اختبار",
-   message: "وقققف! انتهت الاختبارات يا بطلللل!!! 😭🎉 أبيك تنسى ضغط الأيام اللي راحت وتستمتع براحتك، لأنك تستاهلها. بغض النظر عن النتائج، أنا فخورة فيك وبكل تعبك ومحاولاتك. الحين جاء وقت الدلال والراحة، ممنوع كلمة مذاكرة لمدة إشعار آخر 😂❤️"
-  }
-];
-
-function getToday() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function onPlayerReady() {
+  playerReady = true;
+  player.setVolume(50);
+  updateSongTitle();
 }
 
-function renderDailyEnvelopes() {
-  const today = getToday();
-  const area = document.getElementById("dailyEnvelopes");
-
-  area.innerHTML = dailyLetters.map((letter, i) => {
-    const locked = today < letter.date;
-    return `
-      <div class="envelope ${locked ? "locked" : ""}"
-        ${locked ? "" : `onclick="openDaily(${i})"`}>
-        <span>${locked ? "🔒" : "💌"}</span>
-        ${letter.title}
-        <small style="display:block;margin-top:7px">
-          ${locked ? "لسه مو وقته ♡" : "اضغط لفتح رسالتك"}
-        </small>
-      </div>
-    `;
-  }).join("");
-}
-
-function openDaily(i) {
-  const today = getToday();
-  const letter = dailyLetters[i];
-  if (today < letter.date) return;
-
-  const box = document.getElementById("dailyMessageBox");
-  box.style.display = "block";
-  box.innerText = letter.message;
-  box.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-renderDailyEnvelopes();
-
-// 3. رسالة اليوم
-const dailyMessages = [
-  "رسالة اليوم: لا تنسى أنك تستحق الراحة والفرح. ♡",
-  "رسالة اليوم: خطوة صغيرة اليوم تعتبر إنجازاً.",
-  "رسالة اليوم: أتمنى لك يوماً خفيفاً وجميلاً.",
-  "رسالة اليوم: لا تقارن رحلتك برحلة أحد.",
-  "رسالة اليوم: أنا فخورة باجتهادك ومحاولاتك."
-];
-const day = Math.floor(Date.now() / 86400000);
-document.getElementById('daily').innerText = dailyMessages[day % dailyMessages.length];
-
-// 4. العد التنازلي
-function updateCountdown() {
-  const target = new Date("2026-12-30T12:00:00+03:00").getTime();
-  const now = Date.now();
-  const difference = target - now;
-
-  if (difference <= 0) {
-    document.getElementById("countdown").innerHTML =
-      "<h2>🎉 خلصت الاختبارات! تستاهل الراحة يا بطل ❤️</h2>";
-    return;
-  }
-
-  document.getElementById("days").textContent = Math.floor(difference / (1000 * 60 * 60 * 24));
-  document.getElementById("hours").textContent = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  document.getElementById("minutes").textContent = Math.floor((difference / (1000 * 60)) % 60);
-  document.getElementById("seconds").textContent = Math.floor((difference / 1000) % 60);
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-// 5. لعبة أسرارنا الصغيرة
-const secretWords = [
-  { emoji: "🫦", hint: "س", answer: "سدر" },
-  { emoji: "💋", hint: "ا", answer: "اشفشفك" },
-  { emoji: "🥺", hint: "و", answer: "وحشتني" },
-  { emoji: "😋", hint: "ل", answer: "لذيذ" },
-  { emoji: "🔪", hint: "غ", answer: "غرت" }
-];
-let currentWord = 0;
-
-function checkWord() {
-  const input = document.getElementById("wordAnswer");
-  const feedback = document.getElementById("gameFeedback");
-  const answer = input.value.trim();
-
-  if (answer === secretWords[currentWord].answer) {
-    feedback.textContent = "صححح! شاطررر 💗";
-    currentWord++;
-
-    if (currentWord === secretWords.length) {
-      document.getElementById("gameEmoji").textContent = "🎉";
-      document.getElementById("gameHint").textContent = "خلصت اللعبة!";
-      document.getElementById("gameProgress").textContent = "5 / 5";
-      feedback.textContent = "عرفت كل أسرارنا! أنت مميز عندي 💗";
-      input.style.display = "none";
-      return;
-    }
-
-    input.value = "";
-    setTimeout(() => {
-      document.getElementById("gameEmoji").textContent = secretWords[currentWord].emoji;
-      document.getElementById("gameHint").textContent = "أول حرف: " + secretWords[currentWord].hint;
-      document.getElementById("gameProgress").textContent = (currentWord + 1) + " / 5";
-      feedback.textContent = "";
-    }, 900);
-  } else {
-    feedback.textContent = "مو هي! جرب مرة ثانية 😂";
+function onPlayerStateChange(event) {
+  const btn = document.getElementById('playPauseBtn');
+  if (event.data === YT.PlayerState.PLAYING) {
+    isPlaying = true;
+    btn.textContent = '⏸';
+    updateSongTitle();
+    startSeekUpdater();
+  } else if (event.data === YT.PlayerState.PAUSED) {
+    isPlaying = false;
+    btn.textContent = '▶';
+    stopSeekUpdater();
+  } else if (event.data === YT.PlayerState.ENDED) {
+    nextRandomSong();
   }
 }
-</script>
-</body>
-</html>
+
+function updateSongTitle() {
+  if (!player || !player.getVideoData) return;
+  const data = player.getVideoData();
+  const titleEl = document.getElementById('currentSongTitle');
+  titleEl.textContent = (data && data.title) ? ("🎵 " + data.title) : ("🎵 أغنية رقم " + (currentSongIndex + 1));
