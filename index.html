@@ -7,16 +7,40 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
+:root {
+  --bg: #fff8f5;
+  --text: #765b59;
+  --header-grad: linear-gradient(145deg,#f8dfe3,#fff0e8,#f5e8df);
+  --card-bg: #ffffff;
+  --accent: #d99da8;
+  --accent-dark: #a96e79;
+  --soft: #fff1ee;
+  --border: #f2d8d7;
+}
+
+/* وضع الإجازة الدافئ والرايق (Cozy Mode) */
+body.cozy-mode {
+  --bg: #f6efe6;
+  --text: #5d4a3e;
+  --header-grad: linear-gradient(145deg,#ead8c5,#f7eee3,#e8d5c4);
+  --card-bg: #fdfaf5;
+  --accent: #b88a68;
+  --accent-dark: #7a5438;
+  --soft: #f5ebe0;
+  --border: #e3d0bc;
+}
+
 *{box-sizing:border-box}
 body{
   margin:0;
-  padding-bottom: 140px;
+  padding-bottom: 145px;
   font-family:'Cairo',sans-serif;
-  background:#fff8f5;
-  color:#765b59;
+  background: var(--bg);
+  color: var(--text);
   text-align:center;
   overflow-x: hidden;
   position: relative;
+  transition: background 0.8s ease, color 0.8s ease;
 }
 
 .bg-hearts {
@@ -40,19 +64,17 @@ body{
   100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
-header, section, footer {
-  position: relative;
-  z-index: 1;
-}
+header, section, footer { position: relative; z-index: 1; }
 section {
-  background:white;
-  margin:22px auto;
-  padding:25px 18px;
-  width:90%;
-  max-width:650px;
-  border-radius:25px;
-  box-shadow:0 5px 22px #e9d5d544;
+  background: var(--card-bg);
+  margin: 22px auto;
+  padding: 25px 18px;
+  width: 90%;
+  max-width: 650px;
+  border-radius: 25px;
+  box-shadow: 0 5px 22px rgba(217,157,168,0.18);
   animation: fadeIn 0.8s ease both;
+  transition: background 0.8s ease;
 }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(15px); }
@@ -60,19 +82,20 @@ section {
 }
 
 header{
-  padding:65px 20px 45px;
-  background:linear-gradient(145deg,#f8dfe3,#fff0e8,#f5e8df);
-  border-radius:0 0 45px 45px;
+  padding: 60px 20px 45px;
+  background: var(--header-grad);
+  border-radius: 0 0 45px 45px;
+  transition: background 0.8s ease;
 }
 .heart{font-size:35px}
-h1{font-size:32px;color:#a96e79;margin:12px 0}
+h1{font-size:32px; color: var(--accent-dark); margin:12px 0}
 p{line-height:2}
-h2{color:#b77e87;font-size:22px}
+h2{color: var(--accent-dark); font-size:22px}
 button{
   border:0;
   border-radius:18px;
   padding:12px 22px;
-  background:#d99da8;
+  background: var(--accent);
   color:white;
   font-family:inherit;
   font-size:15px;
@@ -80,7 +103,7 @@ button{
   margin:7px;
   transition: transform 0.2s, background 0.2s;
 }
-button:hover{background:#bd7f8c; transform: scale(1.03);}
+button:hover{background: var(--accent-dark); transform: scale(1.03);}
 button:active{transform: scale(0.97);}
 
 .envelopes{
@@ -89,81 +112,220 @@ button:active{transform: scale(0.97);}
   gap:12px;
 }
 .envelope{
-  background:#fff1ee;
+  background: var(--soft);
   border-radius:18px;
   padding:18px 8px;
   cursor:pointer;
-  border:1px solid #f2d8d7;
+  border:1px solid var(--border);
   transition: transform 0.2s;
 }
 .envelope:hover{transform: scale(1.02);}
-.envelope.locked{
-  opacity: 0.65;
-  cursor: not-allowed;
-  background: #f5eded;
-}
+.envelope.locked{ opacity: 0.65; cursor: not-allowed; }
 .envelope span{font-size:32px;display:block}
 .message-box{
   display:none;
-  background:#fff5f1;
+  background: var(--soft);
   padding:20px;
   border-radius:18px;
   margin-top:15px;
   line-height:2;
-  border: 1px dashed #e6c1c5;
+  border: 1px dashed var(--accent);
 }
-footer{padding:30px;color:#b58e8e}
+footer{padding:30px; color: var(--text); opacity: 0.8;}
 
-.love-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 15px;
-}
-.hug-btn {
-  background: linear-gradient(135deg, #e88bb5, #d99da8);
-  font-weight: 700;
-}
-.note-btn {
-  background: linear-gradient(135deg, #c792a6, #b77e87);
-  font-weight: 700;
-}
-#hugResult {
-  margin-top: 15px;
-  font-weight: 600;
-  color: #a96e79;
-  min-height: 28px;
-}
+/* ===== فعاليات ما بعد الاختبار (تظهر بعد 11:00 ص) ===== */
+#postExamSection { display: none; }
 
-#loveToast {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-100px);
-  background: white;
-  color: #a96e79;
-  padding: 14px 24px;
-  border-radius: 50px;
-  box-shadow: 0 8px 25px rgba(217, 157, 168, 0.35);
-  border: 1px solid #f2d8d7;
-  font-weight: 700;
-  z-index: 9999;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
-  opacity: 0;
-  pointer-events: none;
-  max-width: 90%;
+/* 2. الشهادة الرسمية (بيج وكحلي) */
+.certificate-card {
+  background: #f7efe1;
+  color: #1c2e4a;
+  border: 8px double #1c2e4a;
+  border-radius: 16px;
+  padding: 28px 20px;
+  margin: 15px auto;
+  box-shadow: 0 8px 24px rgba(28,46,74,0.18);
+  position: relative;
 }
-#loveToast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
-
-.pop-heart {
-  position: fixed;
+.certificate-card h3 {
+  color: #1c2e4a;
   font-size: 24px;
-  pointer-events: none;
-  z-index: 9998;
+  margin: 6px 0;
+  border-bottom: 2px solid #c5a880;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+.cert-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1c2e4a;
+  background: #efe2cb;
+  padding: 10px 18px;
+  border-radius: 12px;
+  margin: 14px auto;
+  display: inline-block;
+}
+.cert-seal {
+  width: 75px;
+  height: 75px;
+  background: #1c2e4a;
+  color: #f7efe1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 14px auto 0;
+  border: 3px dashed #c5a880;
+  line-height: 1.3;
+}
+
+/* 3. زر وضع الإجازة */
+#cozyBanner {
+  display: none;
+  background: #efe2d1;
+  color: #6b4c35;
+  padding: 12px;
+  border-radius: 14px;
+  margin-top: 12px;
+  font-weight: 700;
+  border: 1px solid #d4bfa7;
+}
+
+/* 4. الكبسولة وشريط الحرية */
+.capsule-slider {
+  width: 90%;
+  accent-color: var(--accent-dark);
+  margin: 14px 0;
+  cursor: pointer;
+}
+
+/* 5. كأس البطل التفاعلي */
+#trophyBtn {
+  font-size: 55px;
+  background: transparent;
+  padding: 10px;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-block;
+  line-height: 1;
+}
+#trophyBtn:hover { background: transparent; }
+
+/* 6. شريط حذف المذاكرة */
+.progress-wrap {
+  width: 100%;
+  background: var(--soft);
+  border-radius: 20px;
+  height: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 14px 0;
+  display: none;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+  transition: width 0.35s ease;
+}
+
+/* 7. عجلة الحظ */
+.wheel-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 16px auto;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  z-index: 3;
+}
+#wheelCanvas {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 5px solid var(--card-bg);
+  box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+/* 8. بطاقة الإعفاء الرسمي (قرار محكمة) */
+.court-doc {
+  background: #fbf7f0;
+  border: 2px solid #8c7a6b;
+  border-radius: 10px;
+  padding: 22px 16px;
+  text-align: right;
+  color: #463a30;
+  line-height: 1.9;
+  font-size: 14.5px;
+}
+.court-doc h3 {
+  text-align: center;
+  margin-top: 0;
+  color: #2f251e;
+  border-bottom: 1px solid #c9bba8;
+  padding-bottom: 10px;
+}
+.court-sign {
+  margin-top: 15px;
+  text-align: center;
+}
+.court-sign input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #b5a392;
+  font-family: inherit;
+  text-align: center;
+  width: 80%;
+  max-width: 260px;
+  font-size: 15px;
+}
+
+/* 9. صندوق الذكريات السري */
+#secretInput {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+  font-family: inherit;
+  font-size: 16px;
+  width: 80%;
+  max-width: 240px;
+}
+#secretLetterBox {
+  display: none;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 18px;
+  margin-top: 16px;
+  text-align: right;
+  line-height: 2.1;
+  font-size: 15.5px;
+}
+
+/* العناق والتوست */
+.love-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
+#hugResult { margin-top: 15px; font-weight: 600; color: var(--accent-dark); min-height: 28px; }
+#loveToast {
+  position: fixed; top: 20px; left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: white; color: var(--accent-dark);
+  padding: 14px 24px; border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(217,157,168,0.35);
+  border: 1px solid var(--border); font-weight: 700;
+  z-index: 9999; opacity: 0; pointer-events: none; max-width: 90%;
+  transition: transform 0.4s ease, opacity 0.4s;
+}
+#loveToast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.pop-heart {
+  position: fixed; font-size: 24px; pointer-events: none; z-index: 9998;
   animation: burst 1.2s ease-out forwards;
 }
 @keyframes burst {
@@ -171,152 +333,60 @@ footer{padding:30px;color:#b58e8e}
   100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
 }
 
-#countdown {
-  text-align: center;
-  padding: 25px;
-  margin: 22px auto;
-  background: #fff0f5;
-  border-radius: 25px;
+/* الكونفيتي */
+.confetti-piece {
+  position: fixed; top: -15px; z-index: 9997; pointer-events: none;
+  animation: confettiFall linear forwards;
 }
-.timer {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 20px 0;
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
 }
+
+/* العد التنازلي */
+#countdown { background: var(--soft); }
+.timer { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
 .time-box {
-  background: white;
-  color: #d85b91;
-  padding: 15px;
-  border-radius: 18px;
-  min-width: 70px;
-  box-shadow: 0 3px 10px #e8b5ca55;
+  background: var(--card-bg); color: var(--accent-dark);
+  padding: 15px; border-radius: 18px; min-width: 70px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
 }
-.time-box span {
-  display: block;
-  font-size: 28px;
-  font-weight: bold;
-}
-.time-box small {
-  font-size: 13px;
-}
+.time-box span { display: block; font-size: 28px; font-weight: bold; }
+.time-box small { font-size: 13px; }
 
-#wordGame {
-  text-align: center;
-  padding: 25px;
-  margin: 22px auto;
-  background: #fff0f5;
-  border-radius: 25px;
-}
+/* لعبة أسرارنا */
+#wordGame { background: var(--soft); }
 #wordGame input {
-  max-width: 85%;
-  font-size: 17px;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid #f2b6c6;
-  text-align: center;
-  font-family: inherit;
-}
-#wordGame button {
-  background: #e88bb5;
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 15px;
-  font-size: 16px;
-  cursor: pointer;
+  max-width: 85%; font-size: 17px; padding: 12px;
+  border-radius: 12px; border: 1px solid var(--border);
+  text-align: center; font-family: inherit;
 }
 
-#yt-hidden-player {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  left: -9999px;
-}
+/* مشغل الأغاني العائم */
+#yt-hidden-player { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -9999px; }
 .music-bar {
-  position: fixed;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 94%;
-  max-width: 520px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border: 1px solid #f2d8d7;
-  border-radius: 22px;
-  padding: 10px 14px;
-  box-shadow: 0 8px 25px rgba(183, 126, 135, 0.25);
-  z-index: 9000;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: 94%; max-width: 520px;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 22px;
+  padding: 10px 14px; box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  z-index: 9000; display: flex; flex-direction: column; gap: 6px;
 }
-.music-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+.music-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .song-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #a96e79;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: right;
-  flex: 1;
+  font-size: 13px; font-weight: 700; color: var(--accent-dark);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; flex: 1;
 }
-.music-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
+.music-controls { display: flex; align-items: center; gap: 4px; }
 .m-btn {
-  background: #fff1ee;
-  color: #a96e79;
-  border: 1px solid #f2d8d7;
-  border-radius: 50%;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  margin: 0;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--soft); color: var(--accent-dark); border: 1px solid var(--border);
+  border-radius: 50%; width: 34px; height: 34px; padding: 0; margin: 0; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
 }
-.m-btn:hover {
-  background: #d99da8;
-  color: white;
-}
-.music-sliders {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-}
-.seek-wrap {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.vol-wrap {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 90px;
-}
-.music-bar input[type="range"] {
-  accent-color: #d99da8;
-  cursor: pointer;
-  width: 100%;
-  height: 5px;
-}
+.music-sliders { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.seek-wrap { flex: 1; display: flex; align-items: center; gap: 6px; }
+.vol-wrap { display: flex; align-items: center; gap: 4px; width: 90px; }
+.music-bar input[type="range"] { accent-color: var(--accent); cursor: pointer; width: 100%; height: 5px; }
 </style>
 </head>
 <body>
@@ -329,9 +399,115 @@ footer{padding:30px;color:#b58e8e}
   <div class="heart">♡ ✨ ♡</div>
   <h1>A Little World For You</h1>
   <p>عالم صغير صنعته لك بكل حب</p>
-  <p>يمكن تكون أيامك مزدحمة، بس حبيت يكون لك هنا مكان هادي ولطيف.</p>
+  <p id="headerSub">يمكن تكون أيامك مزدحمة، بس حبيت يكون لك هنا مكان هادي ولطيف.</p>
   <button onclick="startJourney()">ابدأ رحلتك ♡</button>
 </header>
+
+<!-- ================== فعاليات ما بعد الاختبار (مخفية قبل الساعة 11:00 ص) ================== -->
+<div id="postExamSection">
+
+  <!-- 1 & 3. زر تفعيل وضع الإجازة + الكونفيتي -->
+  <section style="background: var(--soft);">
+    <h2>🎉 أخيراً خلصت الاختبارات!</h2>
+    <p>مبروك الحرية يا أشطر إنسان في الدنيا، اضغط الزر عشان نحتفل ونقلب الموقع لمود الإجازة الدافئ!</p>
+    <button onclick="activateCozyMode()">🏖️ تفعيل وضع الإجازة الدافئ</button>
+    <button onclick="launchConfetti()">🎊 ألعاب نارية زيادة!</button>
+    <div id="cozyBanner">تم إلغاء المذاكرة بنجاح! ممنوع فتح أي كتاب أو PDF حتى إشعار آخر 😂☕</div>
+  </section>
+
+  <!-- 2. الشهادة الرسمية (بيج وكحلي) -->
+  <section>
+    <div class="certificate-card">
+      <div style="font-size:13px; letter-spacing:1px; color:#6b7c93;">الجمهورية العظمى للمذاكرة والصمود</div>
+      <h3>🏆 شهادة فخر واعتزاز رسمية</h3>
+      <p style="margin:8px 0;">تُمنح هذه الشهادة الموقرة بكل حب وفخر</p>
+      <div class="cert-name">إلى فوفو أشطر واحد بالعالم</div>
+      <p style="font-size:15px;">وذلك تقديراً لجهوده الجبارة، وسهره، وصبره على دكاترة واختبارات ما ترحم، وتمكنه من إنهاء الفترة بكل جدارة وبدون ما يرمي الكتاب من الشباك (إنجاز عظيم بصراحة 😂).</p>
+      <div class="cert-seal">معتمد رسمياً<br>100%<br>بطل</div>
+    </div>
+  </section>
+
+  <!-- 4. كبسولة الاستحقاق والجهد -->
+  <section style="background: var(--soft);">
+    <h2>🌟 كبسولة تقدير لتعبك</h2>
+    <p>اسحب الشريط وشوف قد إيش تعبك وصمودك يستاهل كل خير!</p>
+    <input type="range" min="0" max="100" value="0" class="capsule-slider" id="freedomSlider" oninput="updateCapsule(this.value)">
+    <div id="freedomPercent" style="font-weight:800; font-size:20px; color:var(--accent-dark);">0%</div>
+    <p id="capsuleText" style="min-height:48px; font-weight:600;">ابدأ اسحب الشريط يا بطل...</p>
+  </section>
+
+  <!-- 5. كأس البطل التفاعلي -->
+  <section>
+    <h2>🏆 كأس بطل الاختبارات</h2>
+    <p>اضغط على الكأس أكثر من مرة وشوف وش يصير!</p>
+    <div style="min-height:110px; display:flex; align-items:center; justify-content:center;">
+      <button id="trophyBtn" onclick="hitTrophy()">🏆</button>
+    </div>
+    <p id="trophyMsg" style="font-weight:700; color:var(--accent-dark); min-height:30px;"></p>
+  </section>
+
+  <!-- 6. زر حذف المذاكرة من الدماغ -->
+  <section style="background: var(--soft);">
+    <h2>🧹 صيانة المخ بعد الاختبارات</h2>
+    <p>وقّف لحظة، لازم نفرغ مساحة بمخك قبل الإجازة!</p>
+    <button onclick="clearBrain()">🗑️ حذف المذاكرة من الدماغ</button>
+    <div class="progress-wrap" id="brainBarWrap">
+      <div class="progress-bar" id="brainBar"></div>
+    </div>
+    <p id="brainStatus" style="font-weight:700; color:var(--accent-dark); min-height:30px;"></p>
+  </section>
+
+  <!-- 7. عجلة الحظ -->
+  <section>
+    <h2>🎡 عجلة الحظ لمكافأة اليوم</h2>
+    <p>لف العجلة وشوف وش أول مكافأة لك اليوم!</p>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">🔻</div>
+      <canvas id="wheelCanvas" width="260" height="260"></canvas>
+    </div>
+    <button onclick="spinWheel()">لف العجلة! 🎲</button>
+    <p id="wheelResult" style="font-weight:800; color:var(--accent-dark); min-height:30px; font-size:17px;"></p>
+  </section>
+
+  <!-- 8. بطاقة الإعفاء الرسمي (قرار محكمة) -->
+  <section>
+    <div class="court-doc">
+      <h3>⚖️ قرار إعفاء رسمي صادر عن المحكمة العليا للدلال والراحة</h3>
+      <p><b>رقم القرار:</b> 2026/12/30 &nbsp;|&nbsp; <b>التصنيف:</b> عاجل وسري للغاية</p>
+      <p>بعد الاطلاع على كمية السهر، والتوتر، والقهوة، والمذكرات التي عانى منها المدعو (فوفو)، فقد حكمت المحكمة بما يلي:</p>
+      <p><b>أولاً:</b> إعفاء المذكور أعلاه إعفاءً تاماً ونهائياً من أي تفكير في المذاكرة أو الدرجات أو الكتب، ويُعتبر من يذكر أمامه كلمة "اختبار" مخالفاً للقانون.</p>
+      <p><b>ثانياً:</b> يُمنح كامل الصلاحية في النوم المتواصل، الأكل بدون حساب، الدلال المفتوح، ولعب البادل مع الشباب متى ما اشتهى.</p>
+      <p><b>ثالثاً:</b> يُنفّذ هذا القرار فوراً ولا يقبل الاعتراض أو الاستئناف 😂❤️</p>
+      <div class="court-sign">
+        <p style="margin-bottom:6px;"><b>وقّع هنا لقبول القرار (اكتب اسمك أو لقبك):</b></p>
+        <input type="text" id="courtSignature" placeholder="اكتب اسمك هنا...">
+        <br>
+        <button onclick="signCourt()">اعتماد التوقيع ✓</button>
+        <p id="courtMsg" style="font-weight:700; color:#1c2e4a; min-height:24px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. صندوق الذكريات السري -->
+  <section style="background: var(--soft);">
+    <h2>🔐 صندوق الذكريات السري</h2>
+    <p>هذي رسالة خاصة جداً ما تنفتح إلا بكلمة السر اللي بيننا ♡</p>
+    <input type="text" id="secretInput" placeholder="اكتب التاريخ السري...">
+    <br>
+    <button onclick="unlockSecret()">فتح الصندوق 💗</button>
+    <p id="secretError" style="color:#b85c6a; font-weight:600; min-height:22px;"></p>
+    <div id="secretLetterBox">
+      <p><b>يا فوفو، يا أغلى وأجمل إنسان بحياتي.. ♡</b></p>
+      <p>إذا أنت قاعد تقرأ هالرسالة الحين، فأبيك تعرف قد إيش أنا ممتنة لرب العالمين على وجودك بحياتي. من يوم ما دخلت عالمي، صار لكل يوم طعم ثاني، وضحكتك وحدها صارت كافية تصلّح أي مزاج وتهدي أي قلب.</p>
+      <p>يمكن فترة الاختبارات كانت متعبة وضغطت عليك كثير، بس أبيك تتأكد إني كنت فخورة فيك في كل ثانية: في كل مرة جلست تذاكر فيها وأنت نعسان، في كل مرة حاولت وما استسلمت، وفي كل مرة عدّيت فيها يوم صعب وأنت تقول "قدّها".</p>
+      <p>أبيك دايم تتذكر هالشيء وتحطه بقلبك: <b>أنا معاك، وبصفّك، وفي ظهرك دايم وأبداً.</b> في أيامك الحلوة قبل أيامك الصعبة، في ضحكك قبل زعلك، وما رح أخليك أبداً لو مهما صار.</p>
+      <p>أنت تستاهل كل الحب، وكل الراحة، وكل الفرحة اللي في الدنيا، وتستاهل إنسانة تقدّرك وتحميك وتشجعك طول العمر.. وأنا موجودة عشان أكون لك هذا الأمان.</p>
+      <p><b>أحبك وأعشقك أكثر مما تقدر الكلمات توصف، والله يديمك لي نعمة ما تزول يا روحي. 💗🫂</b></p>
+    </div>
+  </section>
+
+</div>
+<!-- ================== نهاية فعاليات ما بعد الاختبار ================== -->
 
 <section>
   <div style="font-size:35px">🌷</div>
@@ -339,12 +515,12 @@ footer{padding:30px;color:#b58e8e}
   <p>هذا المكان لك، خذ وقتك واستمتع بكل تفصيلة فيه. وتذكر أن قيمتك أكبر بكثير من أي اختبار أو درجة.</p>
 </section>
 
-<section style="background: #fff5f7;">
+<section style="background: var(--soft);">
   <h2>🤗 مساحة دلع سريعة</h2>
   <p>كل ما حسيت بضغط أو اشتقت لي، اضغط هنا!</p>
   <div class="love-actions">
-    <button class="hug-btn" onclick="sendHug(event)">أرسل لي عناق افتراضي 🤗</button>
-    <button class="note-btn" onclick="showLoveToast()">إشعار حب عشوائي 💌</button>
+    <button onclick="sendHug(event)">أرسل لي عناق افتراضي 🤗</button>
+    <button onclick="showLoveToast()">إشعار حب عشوائي 💌</button>
   </div>
   <div id="hugResult"></div>
 </section>
@@ -370,8 +546,8 @@ footer{padding:30px;color:#b58e8e}
 </section>
 
 <section id="countdown">
-  <h2>⏳ العد التنازلي</h2>
-  <p>كل يوم يقربك من نهاية هالفترة، وأيام الراحة الحلوة بإذن الله.</p>
+  <h2>⏳ العد التنازلي للمفاجأة</h2>
+  <p>كل ثانية تقربك من نهاية الاختبارات وفتح مفاجأة الساعة 11:00 بإذن الله.</p>
   <div class="timer">
     <div class="time-box"><span id="days">00</span><small>يوم</small></div>
     <div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
@@ -427,6 +603,216 @@ footer{padding:30px;color:#b58e8e}
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
+// ============ توقيت فتح المفاجآت: الأربعاء 30 ديسمبر 2026 الساعة 11:00 ص بتوقيت السعودية ============
+const UNLOCK_TIME = new Date("2026-12-30T11:00:00+03:00").getTime();
+let confettiLaunched = false;
+
+function checkUnlock() {
+  const now = Date.now();
+  const postSection = document.getElementById('postExamSection');
+  if (now >= UNLOCK_TIME) {
+    postSection.style.display = 'block';
+    document.getElementById('headerSub').textContent = "مبرووووك! خلصت آخر اختبار يا فوفو، الحين وقت الاحتفال والدلال! 🥳🎉";
+    document.getElementById('countdown').innerHTML = "<h2>🎉 خلصت الاختبارات! بدأت الإجازة رسمياً يا بطل ❤️</h2>";
+    if (!confettiLaunched) {
+      confettiLaunched = true;
+      launchConfetti();
+    }
+    return true;
+  }
+  return false;
+}
+
+function updateCountdown() {
+  if (checkUnlock()) return;
+  const difference = UNLOCK_TIME - Date.now();
+  document.getElementById("days").textContent = Math.floor(difference / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").textContent = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  document.getElementById("minutes").textContent = Math.floor((difference / (1000 * 60)) % 60);
+  document.getElementById("seconds").textContent = Math.floor((difference / 1000) % 60);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// 1. الكونفيتي
+function launchConfetti() {
+  const colors = ['#d99da8', '#f2b6c6', '#e8c58c', '#1c2e4a', '#b88a68', '#ffffff'];
+  for (let i = 0; i < 65; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.width = (7 + Math.random() * 7) + 'px';
+    c.style.height = (7 + Math.random() * 10) + 'px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5500);
+  }
+}
+
+// 3. وضع الإجازة الدافئ
+function activateCozyMode() {
+  document.body.classList.toggle('cozy-mode');
+  const banner = document.getElementById('cozyBanner');
+  if (document.body.classList.contains('cozy-mode')) {
+    banner.style.display = 'block';
+    launchConfetti();
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+// 4. الكبسولة
+function updateCapsule(val) {
+  document.getElementById('freedomPercent').textContent = val + '%';
+  const txt = document.getElementById('capsuleText');
+  if (val < 25) txt.textContent = "تذكر أول ما بدأت.. كنت شايل همها كثير!";
+  else if (val < 60) txt.textContent = "بس أنت اجتهدت وتعبت وسهرت وما استسلمت أبداً!";
+  else if (val < 95) txt.textContent = "كل ساعة تعب وكل مراجعة تستاهل الحين ألف مكافأة!";
+  else txt.textContent = "100% تستحق الجائزة وكل خير في الدنيا! أنت فخر حقيقي وبطل من قلب! 🏆💗";
+}
+
+// 5. كأس البطل التفاعلي
+let trophyHits = 0;
+function hitTrophy() {
+  trophyHits++;
+  const btn = document.getElementById('trophyBtn');
+  const msg = document.getElementById('trophyMsg');
+  if (trophyHits === 1) {
+    btn.style.transform = 'scale(1.4)';
+    msg.textContent = "اضغط كمان.. تستاهل أكبر من كذا! ✨";
+  } else if (trophyHits === 2) {
+    btn.style.transform = 'scale(1.9)';
+    msg.textContent = "كفوووو، قربت! اضغط مرة ثالثة! 💪";
+  } else if (trophyHits === 3) {
+    btn.style.transform = 'scale(2.5)';
+    msg.textContent = "بعد ضغطة وحدة وينفجر الكأس من كثر ما تستاهل!! 🔥";
+  } else {
+    btn.textContent = "🎉";
+    btn.style.transform = 'scale(1.5)';
+    msg.textContent = "بووووم! أنت تستاهل الجائزة، والراحة، وكل شيء حلو بالدنيا لأنك تعبت من قلب يا فوفو! 🏆💗";
+    launchConfetti();
+    trophyHits = 0;
+    setTimeout(() => {
+      btn.textContent = "🏆";
+      btn.style.transform = 'scale(1)';
+    }, 3500);
+  }
+}
+
+// 6. زر حذف المذاكرة من الدماغ
+let clearing = false;
+function clearBrain() {
+  if (clearing) return;
+  clearing = true;
+  const wrap = document.getElementById('brainBarWrap');
+  const bar = document.getElementById('brainBar');
+  const status = document.getElementById('brainStatus');
+  wrap.style.display = 'block';
+  bar.style.width = '0%';
+  const steps = [
+    { w: 20, t: "جاري البحث عن ملفات المذاكرة..." },
+    { w: 45, t: "تم العثور على كمية سهر وقهوة مو طبيعية 😂" },
+    { w: 70, t: "جاري مسح القوانين والتعاريف (وأنا أفرح معك)..." },
+    { w: 90, t: "جاري تنظيف بقايا التوتر..." },
+    { w: 100, t: "100%! تم تفريغ المخ بنجاح! الحين مسموح لك تفكر بالأكل والنوم بس 😂❤️" }
+  ];
+  steps.forEach((s, idx) => {
+    setTimeout(() => {
+      bar.style.width = s.w + '%';
+      status.textContent = s.t;
+      if (idx === steps.length - 1) clearing = false;
+    }, idx * 900);
+  });
+}
+
+// 7. عجلة الحظ
+const wheelOptions = [
+  "سهرة فيلم 🎬",
+  "طلعة قهوة ☕",
+  "أكلة دسمة 🍔",
+  "نومة 12 ساعة 😴",
+  "جلسة قيمنق 🎮",
+  "العب بادل مع الشباب 🎾",
+  "دلع مفتوح مني 💗"
+];
+const wheelColors = ['#f8dfe3', '#efe2cb', '#f2d8d7', '#e8d5c4', '#f5ebe0', '#ead8c5', '#f2b6c6'];
+function drawWheel() {
+  const canvas = document.getElementById('wheelCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const num = wheelOptions.length;
+  const arc = (2 * Math.PI) / num;
+  const cx = 130, cy = 130, r = 128;
+  for (let i = 0; i < num; i++) {
+    const angle = i * arc;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, angle, angle + arc);
+    ctx.fillStyle = wheelColors[i % wheelColors.length];
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle + arc / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#5d4a3e';
+    ctx.font = 'bold 12px Cairo, sans-serif';
+    ctx.fillText(wheelOptions[i], r - 12, 4);
+    ctx.restore();
+  }
+}
+drawWheel();
+
+let currentDeg = 0;
+function spinWheel() {
+  const canvas = document.getElementById('wheelCanvas');
+  const num = wheelOptions.length;
+  const pick = Math.floor(Math.random() * num);
+  const sliceDeg = 360 / num;
+  const extraSpins = 360 * 5;
+  const targetDeg = extraSpins + (270 - (pick * sliceDeg + sliceDeg / 2));
+  currentDeg += (targetDeg - (currentDeg % 360)) + extraSpins;
+  canvas.style.transform = `rotate(${currentDeg}deg)`;
+  document.getElementById('wheelResult').textContent = "تدور العجلة... 🎲";
+  setTimeout(() => {
+    document.getElementById('wheelResult').textContent = "طلعت لك: " + wheelOptions[pick] + " — تستاهلها! 🎉";
+  }, 4000);
+}
+
+// 8. توقيع قرار الإعفاء الرسمي (يقبل أي اسم!)
+function signCourt() {
+  const name = document.getElementById('courtSignature').value.trim();
+  const msg = document.getElementById('courtMsg');
+  if (!name) {
+    msg.textContent = "اكتب اسمك أو لقبك يا بطل حتى لو بات مان 😂";
+    return;
+  }
+  msg.textContent = `تم اعتماد توقيع "${name}" رسمياً! القرار ساري المفعول الآن ومبروك الإعفاء 😂⚖️`;
+  launchConfetti();
+}
+
+// 9. صندوق الذكريات السري
+function unlockSecret() {
+  const val = document.getElementById('secretInput').value.trim().replace(/[-.\s]/g, '/');
+  const err = document.getElementById('secretError');
+  const box = document.getElementById('secretLetterBox');
+  if (val === "2026/5/12" || val === "2026/05/12") {
+    err.textContent = "";
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    launchConfetti();
+  } else {
+    err.textContent = "غلط، جرب تتذكر تاريخنا السري ♡";
+  }
+}
+
+// ============ مشغل الأغاني العشوائي في الخلفية ============
 const playlist = [
   "dqJDlRM5Jf4",
   "8F7Q-4PZCjA",
@@ -435,112 +821,57 @@ const playlist = [
   "nyuo9-OjNNg",
   "PXGycbkbtW0"
 ];
-
-let player;
-let playerReady = false;
-let currentSongIndex = Math.floor(Math.random() * playlist.length);
-let isPlaying = false;
-let seekTimer;
+let player, playerReady = false, currentSongIndex = Math.floor(Math.random() * playlist.length), isPlaying = false, seekTimer;
 
 function onYouTubeIframeAPIReady() {
   player = new YT.Player('yt-hidden-player', {
-    height: '1',
-    width: '1',
-    videoId: playlist[currentSongIndex],
+    height: '1', width: '1', videoId: playlist[currentSongIndex],
     playerVars: { autoplay: 0, controls: 0, disablekb: 1, rel: 0 },
     events: { onReady: onPlayerReady, onStateChange: onPlayerStateChange }
   });
 }
-
-function onPlayerReady() {
-  playerReady = true;
-  player.setVolume(50);
-  updateSongTitle();
-}
-
+function onPlayerReady() { playerReady = true; player.setVolume(50); updateSongTitle(); }
 function onPlayerStateChange(event) {
   const btn = document.getElementById('playPauseBtn');
-  if (event.data === YT.PlayerState.PLAYING) {
-    isPlaying = true;
-    btn.textContent = '⏸';
-    updateSongTitle();
-    startSeekUpdater();
-  } else if (event.data === YT.PlayerState.PAUSED) {
-    isPlaying = false;
-    btn.textContent = '▶';
-    stopSeekUpdater();
-  } else if (event.data === YT.PlayerState.ENDED) {
-    nextRandomSong();
-  }
+  if (event.data === YT.PlayerState.PLAYING) { isPlaying = true; btn.textContent = '⏸'; updateSongTitle(); startSeekUpdater(); }
+  else if (event.data === YT.PlayerState.PAUSED) { isPlaying = false; btn.textContent = '▶'; stopSeekUpdater(); }
+  else if (event.data === YT.PlayerState.ENDED) { nextRandomSong(); }
 }
-
 function updateSongTitle() {
   if (!player || !player.getVideoData) return;
   const data = player.getVideoData();
-  const titleEl = document.getElementById('currentSongTitle');
-  titleEl.textContent = (data && data.title) ? ("🎵 " + data.title) : ("🎵 أغنية رقم " + (currentSongIndex + 1));
+  document.getElementById('currentSongTitle').textContent = (data && data.title) ? ("🎵 " + data.title) : ("🎵 أغنية رقم " + (currentSongIndex + 1));
 }
-
 function startJourney() {
-  document.getElementById('letters').scrollIntoView({ behavior: 'smooth' });
+  window.scrollTo({ top: 380, behavior: 'smooth' });
   if (playerReady && !isPlaying) player.playVideo();
 }
-
-function togglePlay() {
-  if (!playerReady) return;
-  if (isPlaying) player.pauseVideo();
-  else player.playVideo();
-}
-
-function restartSong() {
-  if (!playerReady) return;
-  player.seekTo(0, true);
-  player.playVideo();
-}
-
+function togglePlay() { if (playerReady) { isPlaying ? player.pauseVideo() : player.playVideo(); } }
+function restartSong() { if (playerReady) { player.seekTo(0, true); player.playVideo(); } }
 function nextRandomSong() {
   if (!playerReady) return;
   let nextIndex;
-  do {
-    nextIndex = Math.floor(Math.random() * playlist.length);
-  } while (playlist.length > 1 && nextIndex === currentSongIndex);
+  do { nextIndex = Math.floor(Math.random() * playlist.length); } while (playlist.length > 1 && nextIndex === currentSongIndex);
   currentSongIndex = nextIndex;
   player.loadVideoById(playlist[currentSongIndex]);
   player.playVideo();
 }
-
-function setVolume(val) {
-  if (playerReady) player.setVolume(Number(val));
-}
-
-function seekTo(percent) {
-  if (!playerReady) return;
-  const duration = player.getDuration();
-  if (duration > 0) player.seekTo((percent / 100) * duration, true);
-}
-
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return m + ":" + String(s).padStart(2, '0');
-}
-
+function setVolume(val) { if (playerReady) player.setVolume(Number(val)); }
+function seekTo(percent) { if (playerReady) { const d = player.getDuration(); if (d > 0) player.seekTo((percent / 100) * d, true); } }
+function formatTime(sec) { return Math.floor(sec / 60) + ":" + String(Math.floor(sec % 60)).padStart(2, '0'); }
 function startSeekUpdater() {
   stopSeekUpdater();
   seekTimer = setInterval(() => {
     if (!playerReady) return;
-    const cur = player.getCurrentTime() || 0;
-    const dur = player.getDuration() || 0;
+    const cur = player.getCurrentTime() || 0, dur = player.getDuration() || 0;
     document.getElementById('curTime').textContent = formatTime(cur);
     document.getElementById('durTime').textContent = formatTime(dur);
     if (dur > 0) document.getElementById('seekBar').value = (cur / dur) * 100;
   }, 500);
 }
+function stopSeekUpdater() { clearInterval(seekTimer); }
 
-function stopSeekUpdater() {
-  clearInterval(seekTimer);
-}
-
+// ============ قلوب الخلفية ============
 const bgContainer = document.getElementById('bgHearts');
 const bgSymbols = ['♡', '✨', '🌷', '💗'];
 for (let i = 0; i < 14; i++) {
@@ -554,48 +885,30 @@ for (let i = 0; i < 14; i++) {
   bgContainer.appendChild(el);
 }
 
+// ============ العناق وإشعار الحب ============
 const loveNotes = [
-  "💌 أحبك أكثر مما تتخيل!",
-  "🤍 يا زينك ويا زين أيامك",
-  "✨ لا تنسى تشرب موية وتنتبه لنفسك",
-  "🥺 وحشتني الحين ودايم",
-  "🌷 أنا فخورة فيك وبكل تعبك",
-  "💗 وجودك بحياتي يفرّق كثير",
-  "☀️ ابتسم.. ضحكتك تفتح النفس"
+  "💌 أحبك أكثر مما تتخيل!", "🤍 يا زينك ويا زين أيامك", "✨ لا تنسى تشرب موية وتنتبه لنفسك",
+  "🥺 وحشتني الحين ودايم", "🌷 أنا فخورة فيك وبكل تعبك", "💗 وجودك بحياتي يفرّق كثير", "☀️ ابتسم.. ضحكتك تفتح النفس"
 ];
-
 let toastTimer;
 function showLoveToast() {
   const toast = document.getElementById('loveToast');
   toast.textContent = loveNotes[Math.floor(Math.random() * loveNotes.length)];
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3000);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
 }
-
 function sendHug(e) {
-  const hugTexts = [
-    "حضن كبيييير ودافي لك الحين! 🫂💗",
-    "تخيل إني ماسكك ومو راضي أفكك 😂❤️",
-    "عناق عن بُعد.. إن شاء الله يهدي بالك ويطمنك 🤍"
-  ];
-  document.getElementById('hugResult').textContent =
-    hugTexts[Math.floor(Math.random() * hugTexts.length)];
-
-  const x = e.clientX || window.innerWidth / 2;
-  const y = e.clientY || window.innerHeight / 2;
+  const hugTexts = ["حضن كبيييير ودافي لك الحين! 🫂💗", "تخيل إني ماسكك ومو راضي أفكك 😂❤️", "عناق عن بُعد.. إن شاء الله يهدي بالك ويطمنك 🤍"];
+  document.getElementById('hugResult').textContent = hugTexts[Math.floor(Math.random() * hugTexts.length)];
+  const x = e.clientX || window.innerWidth / 2, y = e.clientY || window.innerHeight / 2;
   const symbols = ['💗', '💖', '🤍', '✨', '🫂'];
-
   for (let i = 0; i < 12; i++) {
     const heart = document.createElement('div');
     heart.className = 'pop-heart';
     heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    heart.style.left = x + 'px';
-    heart.style.top = y + 'px';
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 60 + Math.random() * 90;
+    heart.style.left = x + 'px'; heart.style.top = y + 'px';
+    const angle = Math.random() * Math.PI * 2, distance = 60 + Math.random() * 90;
     heart.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
     heart.style.setProperty('--ty', Math.sin(angle) * distance - 40 + 'px');
     document.body.appendChild(heart);
@@ -603,167 +916,56 @@ function sendHug(e) {
   }
 }
 
+// ============ الأظرف العادية (10 رسائل لكل ظرف) ============
 const letters = [
-  [
-    "إذا تعبت، خذ استراحة صغيرة. مو لازم تكون قوياً ومنجزاً طول الوقت. تستحق الراحة والاهتمام أيضاً. ♡",
-    "غمض عيونك لدقيقتين وخذ نفس عميق.. كل شيء بيعدي وبيصير أسهل. 🌷",
-    "تعبك اليوم مو خسارة، كل خطوة قاعدة تقربك من راحتك. ارتاح شوي يا بطل. 🤍",
-    "اشرب كوب موية أو شيء دافي تحبه، وانسى الدنيا عشر دقايق. أنت تستاهل! ☕",
-    "حتى لو اليوم كان ثقيل عليك، تذكر إنك أقوى مما تتخيل وإنك مو لحالك. 💗",
-    "مو عيب توقف وتقول 'تعبت'. خذ بريك وارجع وأنت أروق. 🌙",
-    "أتمنى لو أقدر آخذ عنك كل التعب وأعطيك بداله هدوء وراحة بال. ♡",
-    "حط راسك وارتاح، الدنيا ما بتطير. صحتك ونفسيتك أهم من كل شيء. ✨",
-    "كل ما حسيت إنك مضغوط، تذكر إن هالفترة مؤقتة وإن الأيام الحلوة جاية. 🌸",
-    "يا عمري، لا تقسو على نفسك. سويت أكثر من الكفاية اليوم. 🫂"
-  ],
-  [
-    "قبل الاختبار، خذ نفساً واهدأ. سو اللي تقدر عليه، والباقي لا تشيل همه. أنا فخورة بمحاولاتك. 🌷",
-    "سمّ بالله وادخل وأنت واثق بنفسك. المعلومات كلها موجودة بمخك بس تحتاج هدوء. 🤍",
-    "الله يفتح عليك وينور بصيرتك وييسر لك كل سؤال صعب! 🤲✨",
-    "لا تتوتر لو شفت سؤال غريب، ابدأ بالسهل وبتتذكر الباقي لحالك. بالتوفيق يا أشطر إنسان! 💪",
-    "أنا الحين أدعي لك من قلبي إن الاختبار يجي سهل ولطيف عليك. 💗",
-    "تذكر: هالورقة ما تحدد قيمتك ولا ذكاءك. ادخل وأنت مرتاح البال. ♡",
-    "اقرأ السؤال زين ولا تستعجل في الحل، أنت قدّها وقدود! ⭐",
-    "يا بطل، سوّيت اللي عليك وذاكرت. الحين بس توكل على الله وابدأ. 🌸",
-    "لو حسيت بتوتر، تذكر إني فخورة فيك من قبل ما تطلع النتيجة أصلاً. 💌",
-    "بالتوفيق يا عمري، إن شاء الله تطلع من القاعة وأنت مبتسم ومرتاح! 😊"
-  ],
-  [
-    "أتمنى يكون عندك اليوم سبب صغير يضحكك، لأن ابتسامتك تستاهل كل شيء حلو. ♡",
-    "يا حظ اليوم اللي فيه ضحكتك، والله إنها تفتح النفس وتعدل المزاج! ✨",
-    "خلك دايم مبتسم كذا، الدنيا أحلى بكثير وأنت مبسوط. 🌷",
-    "أجمل شيء في يومي لما أعرف إنك بخير ومبتسم. 💗",
-    "ضحكتك تسوى عندي الدنيا وما فيها، لا تحرم نفسك من الفرح. 🤍",
-    "إن شاء الله تبقى هالابتسامة على وجهك دايم ويجعل أيامك كلها أخبار حلوة. ☀️",
-    "سبحان من خلق في ضحكتك كل هالراحة! لا تبطل تبتسم. 😊",
-    "صورة ابتسامتك في بالي تكفي تخلي يومي كله يزين. 🌸",
-    "أنت تستاهل كل لحظة فرح، استمتع فيها قد ما تقدر! 🎉",
-    "يا زينك وأنت رايق ومبتسم، الله يديمها عليك نعمة. ♡"
-  ],
-  [
-    "أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة. لا تنسى هذا أبداً. ⭐",
-    "قدّها وقدود! أنت سويت أشياء أصعب من كذا بكثير وتجاوزتها بنجاح. 💪",
-    "أنا مؤمنة فيك وبقدراتك أكثر مما تتخيل. لا تشك بنفسك أبداً! 🤍",
-    "كل تعب وكل سهر الحين بيصير ذكرى حلوة تفخر فيها قريب. ✨",
-    "أنت مو بس شاطر، أنت مجتهد ومثابر، وهالشيء بيوصلك لأعلى المراتب. 🌷",
-    "خطوة وحدة صغيرة كل شوي أحسن من إنك توقف. كمل يا بطل، قربت! 🚀",
-    "لا تطالع للجبل كله، طالع للخطوة اللي قدامك بس وبتوصل للقمة. 💗",
-    "أنا هنا دايم أصفق لك وأشجعك من كل قلبي، حتى لو عن بُعد. 👏♡",
-    "تذكر دايم ليش بدأت، ووش كثر بتفرح لما تخلص هالمرحلة. 🌟",
-    "أنت إنسان رائع وتستاهل النجاح والتوفيق في كل خطوة بحياتك. 💌"
-  ],
-  [
-    "مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉",
-    "أخيراً حرية!! ممنوع تفتح كتاب أو تفكر في مذاكرة لمدة مفتوحة! 😂❤️",
-    "أنا فخورة فيك وبكل تعبك وصبرك. الحين جاء وقت الدلال والروقان! 🌷",
-    "أحلى شعور في الدنيا إنك خلصت! استمتع بكل ثانية من إجازتك وراحتك. ✨",
-    "كفووو يا بطل! عدّيت هالفترة الصعبة وأثبتّ إنك قدّها. 🥳",
-    "الحين وقت النوم العميق والأكل اللي تحبه والأفلام والمسلسلات! 🍿",
-    "بغض النظر عن أي نتيجة، أنت فزت بإنك كملت ووصلت للنهاية. 💗",
-    "يا رب تكون هالإجازة مليانة ضحك وطلعات حلوة وذكريات ما تُنسى. ☀️",
-    "تنفّس بعمق.. خلاص انتهى الضغط وبقيت بس الأيام الحلوة! 🤍",
-    "كل الحب والفخر لك يا أشطر إنسان في عالمي. 🎉💌"
-  ]
+  ["إذا تعبت، خذ استراحة صغيرة. مو لازم تكون قوياً ومنجزاً طول الوقت. تستحق الراحة والاهتمام أيضاً. ♡","غمض عيونك لدقيقتين وخذ نفس عميق.. كل شيء بيعدي وبيصير أسهل. 🌷","تعبك اليوم مو خسارة، كل خطوة قاعدة تقربك من راحتك. ارتاح شوي يا بطل. 🤍","اشرب كوب موية أو شيء دافي تحبه، وانسى الدنيا عشر دقايق. أنت تستاهل! ☕","حتى لو اليوم كان ثقيل عليك، تذكر إنك أقوى مما تتخيل وإنك مو لحالك. 💗","مو عيب توقف وتقول 'تعبت'. خذ بريك وارجع وأنت أروق. 🌙","أتمنى لو أقدر آخذ عنك كل التعب وأعطيك بداله هدوء وراحة بال. ♡","حط راسك وارتاح، الدنيا ما بتطير. صحتك ونفسيتك أهم من كل شيء. ✨","كل ما حسيت إنك مضغوط، تذكر إن هالفترة مؤقتة وإن الأيام الحلوة جاية. 🌸","يا عمري، لا تقسو على نفسك. سويت أكثر من الكفاية اليوم. 🫂"],
+  ["قبل الاختبار، خذ نفساً واهدأ. سو اللي تقدر عليه، والباقي لا تشيل همه. أنا فخورة بمحاولاتك. 🌷","سمّ بالله وادخل وأنت واثق بنفسك. المعلومات كلها موجودة بمخك بس تحتاج هدوء. 🤍","الله يفتح عليك وينور بصيرتك وييسر لك كل سؤال صعب! 🤲✨","لا تتوتر لو شفت سؤال غريب، ابدأ بالسهل وبتتذكر الباقي لحالك. بالتوفيق يا أشطر إنسان! 💪","أنا الحين أدعي لك من قلبي إن الاختبار يجي سهل ولطيف عليك. 💗","تذكر: هالورقة ما تحدد قيمتك ولا ذكاءك. ادخل وأنت مرتاح البال. ♡","اقرأ السؤال زين ولا تستعجل في الحل، أنت قدّها وقدود! ⭐","يا بطل، سوّيت اللي عليك وذاكرت. الحين بس توكل على الله وابدأ. 🌸","لو حسيت بتوتر، تذكر إني فخورة فيك من قبل ما تطلع النتيجة أصلاً. 💌","بالتوفيق يا عمري، إن شاء الله تطلع من القاعة وأنت مبتسم ومرتاح! 😊"],
+  ["أتمنى يكون عندك اليوم سبب صغير يضحكك، لأن ابتسامتك تستاهل كل شيء حلو. ♡","يا حظ اليوم اللي فيه ضحكتك، والله إنها تفتح النفس وتعدل المزاج! ✨","خلك دايم مبتسم كذا، الدنيا أحلى بكثير وأنت مبسوط. 🌷","أجمل شيء في يومي لما أعرف إنك بخير ومبتسم. 💗","ضحكتك تسوى عندي الدنيا وما فيها، لا تحرم نفسك من الفرح. 🤍","إن شاء الله تبقى هالابتسامة على وجهك دايم ويجعل أيامك كلها أخبار حلوة. ☀️","سبحان من خلق في ضحكتك كل هالراحة! لا تبطل تبتسم. 😊","صورة ابتسامتك في بالي تكفي تخلي يومي كله يزين. 🌸","أنت تستاهل كل لحظة فرح، استمتع فيها قد ما تقدر! 🎉","يا زينك وأنت رايق ومبتسم، الله يديمها عليك نعمة. ♡"],
+  ["أنت أكبر من فترة الاختبارات، وأكبر من أي نتيجة. لا تنسى هذا أبداً. ⭐","قدّها وقدود! أنت سويت أشياء أصعب من كذا بكثير وتجاوزتها بنجاح. 💪","أنا مؤمنة فيك وبقدراتك أكثر مما تتخيل. لا تشك بنفسك أبداً! 🤍","كل تعب وكل سهر الحين بيصير ذكرى حلوة تفخر فيها قريب. ✨","أنت مو بس شاطر، أنت مجتهد ومثابر، وهالشيء بيوصلك لأعلى المراتب. 🌷","خطوة وحدة صغيرة كل شوي أحسن من إنك توقف. كمل يا بطل، قربت! 🚀","لا تطالع للجبل كله، طالع للخطوة اللي قدامك بس وبتوصل للقمة. 💗","أنا هنا دايم أصفق لك وأشجعك من كل قلبي، حتى لو عن بُعد. 👏♡","تذكر دايم ليش بدأت، ووش كثر بتفرح لما تخلص هالمرحلة. 🌟","أنت إنسان رائع وتستاهل النجاح والتوفيق في كل خطوة بحياتك. 💌"],
+  ["مبرووووك! انتهت رحلة الاختبارات! أتمنى لك راحة وفرحة وأياماً مليانة أشياء تحبها. 🎉","أخيراً حرية!! ممنوع تفتح كتاب أو تفكر في مذاكرة لمدة مفتوحة! 😂❤️","أنا فخورة فيك وبكل تعبك وصبرك. الحين جاء وقت الدلال والروقان! 🌷","أحلى شعور في الدنيا إنك خلصت! استمتع بكل ثانية من إجازتك وراحتك. ✨","كفووو يا بطل! عدّيت هالفترة الصعبة وأثبتّ إنك قدّها. 🥳","الحين وقت النوم العميق والأكل اللي تحبه والأفلام والمسلسلات! 🍿","بغض النظر عن أي نتيجة، أنت فزت بإنك كملت ووصلت للنهاية. 💗","يا رب تكون هالإجازة مليانة ضحك وطلعات حلوة وذكريات ما تُنسى. ☀️","تنفّس بعمق.. خلاص انتهى الضغط وبقيت بس الأيام الحلوة! 🤍","كل الحب والفخر لك يا أشطر إنسان في عالمي. 🎉💌"]
 ];
-
 const lastIndex = {};
 function openLetter(i) {
   const list = letters[i];
-  let randomIdx;
-  do {
-    randomIdx = Math.floor(Math.random() * list.length);
-  } while (list.length > 1 && randomIdx === lastIndex[i]);
-  lastIndex[i] = randomIdx;
-
+  let r;
+  do { r = Math.floor(Math.random() * list.length); } while (list.length > 1 && r === lastIndex[i]);
+  lastIndex[i] = r;
   const box = document.getElementById('message');
   box.style.display = 'block';
-  box.innerText = list[randomIdx];
+  box.innerText = list[r];
   box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+// ============ أظرف أيام الاختبارات ============
 const dailyLetters = [
-  {
-    date: "2026-12-28",
-    title: "الاثنين - أول اختبار",
-    message: "صباح الخير يا بطللل! أعرف إنك تعبت وذاكرت، وأبيك تدخل اختبارك وأنت هادي وواثق بنفسك. سو اللي عليك ولا تضغط على نفسك زيادة، ترى مو مطلوب منك تكون مثالياً. أنا فخورة فيك بكل حالاتك، حتى لو الاختبار قرر يستفزك اليوم 😂 أحبك، وبالتوفيق يا أشطر إنسان."
-  },
-  {
-    date: "2026-12-29",
-    title: "الثلاثاء - ثاني اختبار",
-    message: "هلا بالمجتهد حقي! يوم ثاني وعدّى، وأنت قاعد تقرب من النهاية. أدري إن الضغط مو سهل، بس لا تنسى إنك إنسان مو آلة مذاكرة 😂 خذ نفس، ارتاح شوي، وكمل بهدوء. أنا مؤمنة فيك وفخورة فيك أكثر مما تتخيل. باقي شوي وتفتك يا بطل!"
-  },
-  {
-    date: "2026-12-30",
-    title: "الأربعاء - آخر اختبار",
-    message: "وقققف! انتهت الاختبارات يا بطلللل!!! 😭🎉 أبيك تنسى ضغط الأيام اللي راحت وتستمتع براحتك، لأنك تستاهلها. بغض النظر عن النتائج، أنا فخورة فيك وبكل تعبك ومحاولاتك. الحين جاء وقت الدلال والراحة، ممنوع كلمة مذاكرة لمدة إشعار آخر 😂❤️"
-  }
+  { date: "2026-12-28", title: "الاثنين - أول اختبار", message: "صباح الخير يا بطللل! أعرف إنك تعبت وذاكرت، وأبيك تدخل اختبارك وأنت هادي وواثق بنفسك. سو اللي عليك ولا تضغط على نفسك زيادة، ترى مو مطلوب منك تكون مثالياً. أنا فخورة فيك بكل حالاتك، حتى لو الاختبار قرر يستفزك اليوم 😂 أحبك، وبالتوفيق يا أشطر إنسان." },
+  { date: "2026-12-29", title: "الثلاثاء - ثاني اختبار", message: "هلا بالمجتهد حقي! يوم ثاني وعدّى، وأنت قاعد تقرب من النهاية. أدري إن الضغط مو سهل، بس لا تنسى إنك إنسان مو آلة مذاكرة 😂 خذ نفس، ارتاح شوي، وكمل بهدوء. أنا مؤمنة فيك وفخورة فيك أكثر مما تتخيل. باقي شوي وتفتك يا بطل!" },
+  { date: "2026-12-30", title: "الأربعاء - آخر اختبار", message: "وقققف! انتهت الاختبارات يا بطلللل!!! 😭🎉 أبيك تنسى ضغط الأيام اللي راحت وتستمتع براحتك، لأنك تستاهلها. بغض النظر عن النتائج، أنا فخورة فيك وبكل تعبك ومحاولاتك. الحين جاء وقت الدلال والراحة، ممنوع كلمة مذاكرة لمدة إشعار آخر 😂❤️" }
 ];
-
 function getToday() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
-
 function renderDailyEnvelopes() {
   const today = getToday();
-  const area = document.getElementById("dailyEnvelopes");
-
-  area.innerHTML = dailyLetters.map((letter, i) => {
+  document.getElementById("dailyEnvelopes").innerHTML = dailyLetters.map((letter, i) => {
     const locked = today < letter.date;
-    return `
-      <div class="envelope ${locked ? "locked" : ""}"
-        ${locked ? "" : `onclick="openDaily(${i})"`}>
-        <span>${locked ? "🔒" : "💌"}</span>
-        ${letter.title}
-        <small style="display:block;margin-top:7px">
-          ${locked ? "لسه مو وقته ♡" : "اضغط لفتح رسالتك"}
-        </small>
-      </div>
-    `;
+    return `<div class="envelope ${locked ? "locked" : ""}" ${locked ? "" : `onclick="openDaily(${i})"`}><span>${locked ? "🔒" : "💌"}</span>${letter.title}<small style="display:block;margin-top:7px">${locked ? "لسه مو وقته ♡" : "اضغط لفتح رسالتك"}</small></div>`;
   }).join("");
 }
-
 function openDaily(i) {
-  const today = getToday();
-  const letter = dailyLetters[i];
-  if (today < letter.date) return;
-
+  if (getToday() < dailyLetters[i].date) return;
   const box = document.getElementById("dailyMessageBox");
-  box.style.display = "block";
-  box.innerText = letter.message;
+  box.style.display = "block"; box.innerText = dailyLetters[i].message;
   box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 renderDailyEnvelopes();
 
-const dailyMessages = [
-  "رسالة اليوم: لا تنسى أنك تستحق الراحة والفرح. ♡",
-  "رسالة اليوم: خطوة صغيرة اليوم تعتبر إنجازاً.",
-  "رسالة اليوم: أتمنى لك يوماً خفيفاً وجميلاً.",
-  "رسالة اليوم: لا تقارن رحلتك برحلة أحد.",
-  "رسالة اليوم: أنا فخورة باجتهادك ومحاولاتك."
-];
-const day = Math.floor(Date.now() / 86400000);
-document.getElementById('daily').innerText = dailyMessages[day % dailyMessages.length];
+// ============ رسالة اليوم ============
+const dailyMessages = ["رسالة اليوم: لا تنسى أنك تستحق الراحة والفرح. ♡","رسالة اليوم: خطوة صغيرة اليوم تعتبر إنجازاً.","رسالة اليوم: أتمنى لك يوماً خفيفاً وجميلاً.","رسالة اليوم: لا تقارن رحلتك برحلة أحد.","رسالة اليوم: أنا فخورة باجتهادك ومحاولاتك."];
+document.getElementById('daily').innerText = dailyMessages[Math.floor(Date.now() / 86400000) % dailyMessages.length];
 
-function updateCountdown() {
-  const target = new Date("2026-12-30T12:00:00+03:00").getTime();
-  const now = Date.now();
-  const difference = target - now;
-
-  if (difference <= 0) {
-    document.getElementById("countdown").innerHTML =
-      "<h2>🎉 خلصت الاختبارات! تستاهل الراحة يا بطل ❤️</h2>";
-    return;
-  }
-
-  document.getElementById("days").textContent = Math.floor(difference / (1000 * 60 * 60 * 24));
-  document.getElementById("hours").textContent = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  document.getElementById("minutes").textContent = Math.floor((difference / (1000 * 60)) % 60);
-  document.getElementById("seconds").textContent = Math.floor((difference / 1000) % 60);
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
+// ============ لعبة أسرارنا الصغيرة ============
 const secretWords = [
   { emoji: "🫦", hint: "س", answer: "سدر" },
   { emoji: "💋", hint: "ا", answer: "اشفشفك" },
@@ -772,16 +974,11 @@ const secretWords = [
   { emoji: "🔪", hint: "غ", answer: "غرت" }
 ];
 let currentWord = 0;
-
 function checkWord() {
-  const input = document.getElementById("wordAnswer");
-  const feedback = document.getElementById("gameFeedback");
-  const answer = input.value.trim();
-
-  if (answer === secretWords[currentWord].answer) {
+  const input = document.getElementById("wordAnswer"), feedback = document.getElementById("gameFeedback");
+  if (input.value.trim() === secretWords[currentWord].answer) {
     feedback.textContent = "صححح! شاطررر 💗";
     currentWord++;
-
     if (currentWord === secretWords.length) {
       document.getElementById("gameEmoji").textContent = "🎉";
       document.getElementById("gameHint").textContent = "خلصت اللعبة!";
@@ -790,7 +987,6 @@ function checkWord() {
       input.style.display = "none";
       return;
     }
-
     input.value = "";
     setTimeout(() => {
       document.getElementById("gameEmoji").textContent = secretWords[currentWord].emoji;
@@ -798,9 +994,7 @@ function checkWord() {
       document.getElementById("gameProgress").textContent = (currentWord + 1) + " / 5";
       feedback.textContent = "";
     }, 900);
-  } else {
-    feedback.textContent = "مو هي! جرب مرة ثانية 😂";
-  }
+  } else { feedback.textContent = "مو هي! جرب مرة ثانية 😂"; }
 }
 </script>
 </body>
